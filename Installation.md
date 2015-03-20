@@ -60,4 +60,26 @@ _Vous pouvez faire un lien symbolique dans votre home pour arriver plus vite dan
 ```sh
 (django_pod)~$ ln -s /usr/local/django_projects django_projects
 ```
+_Placez vous dans le répertoire django_projects_
+```sh
+(django_pod)~$ cd django_projects
+(django_pod)~/django_projects$
+```
+_on récupère les sources https://github.com/ptitloup/pod:_
+```sh
+(django_pod)pod@podvm:~$ sudo chown pod:pod /usr/local/django_projects
+(django_pod)pod@podvm:~$ ls -ld /usr/local/django_projects
+drwxr-sr-x 2 pod pod 4096 mars  13 10:02 /usr/local/django_projects
+(django_pod)pod@podvm:~$ cd django_projects
+(django_pod)pod@podvm:~/django_projects$ git clone
+https://github.com/ptitloup/pod.git
+Cloning into 'pod'...
+remote: Counting objects: 350, done.
+remote: Compressing objects: 100% (277/277), done.
+remote: Total 350 (delta 66), reused 336 (delta 58), pack-reused 0
+Receiving objects: 100% (350/350), 2.07 MiB | 972 KiB/s, done.
+Resolving deltas: 100% (66/66), done.
+```
+
+### Paramétrage
 
