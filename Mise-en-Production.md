@@ -58,12 +58,12 @@ On repasse en pod et on crée les tables dans la bases de données :
 ### Serveur Web en Frontal
 #### Apache
 
-** Installation des paquets **
+**Installation des paquets**
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo aptitude install apache2 apache2.2-common apache2-mpm-prefork apache2-utils libexpat1 libapache2-mod-wsgi
 ```
 
-** Création du virtual host **
+**Création du virtual host**
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo vim /etc/apache2/sites-available/pod
 ```
@@ -71,18 +71,58 @@ On repasse en pod et on crée les tables dans la bases de données :
 _Voici un exemple de vhost :_
 _Attention, les données sont à modifier selon votre installation_
 ```sh
-<VirtualHost *:80>      ServerAdmin nicolas.can@univ-lille1.fr      ServerName pod.univ.fr      ServerAlias pod      WSGIDaemonProcess pod      WSGIProcessGroup pod      WSGIScriptAlias //home/pod/django_projects/pod/pod_project/pod_project/wsgi.py      Alias /static/ /home/pod/django_projects/pod/pod_project/static/          <Location "/static/">              Options -Indexes      </Location>      Alias /media/ /var/pod/media/          <Location "/media/">              Options -Indexes      </Location>      <Directory /home/pod/django_projects/pod/pod_project/static/>              Order deny,allow              Allow from all              Options FollowSymLinks              AllowOverride None      </Directory>      <LocationMatch "\.(jpg|css|gif|pdf|ico)$">      SetHandler None      </LocationMatch>      AddType video/mp4  .mp4      AddType video/webm .webm      ErrorLog ${APACHE_LOG_DIR}/pod-error.log      CustomLog ${APACHE_LOG_DIR}/pod-access.log combined      <Directory /home/pod/django_projects/pod/pod_project/pod_project>                  <Files wsgi.py>                        Order deny,allow                        Allow from all                </Files>    </Directory></VirtualHost>
+<VirtualHost *:80>
+      ServerAdmin nicolas.can@univ-lille1.fr
+      ServerName pod.univ.fr
+      ServerAlias pod
+      WSGIDaemonProcess pod
+      WSGIProcessGroup pod
+      WSGIScriptAlias /
+/home/pod/django_projects/pod/pod_project/pod_project/wsgi.py
+      Alias /static/ /home/pod/django_projects/pod/pod_project/static/
+          <Location "/static/">
+              Options -Indexes
+      </Location>
+      Alias /media/ /var/pod/media/
+          <Location "/media/">
+              Options -Indexes
+      </Location>
+      <Directory /home/pod/django_projects/pod/pod_project/static/>
+              Order deny,allow
+              Allow from all
+              Options FollowSymLinks
+              AllowOverride None
+      </Directory>
+      <LocationMatch "\.(jpg|css|gif|pdf|ico)$">
+      SetHandler None
+      </LocationMatch>
+      AddType video/mp4  .mp4
+      AddType video/webm .webm
+      ErrorLog ${APACHE_LOG_DIR}/pod-error.log
+      CustomLog ${APACHE_LOG_DIR}/pod-access.log combined
+      <Directory /home/pod/django_projects/pod/pod_project/pod_project>
+                  <Files wsgi.py>
+                        Order deny,allow
+                        Allow from all
+                </Files>
+    </Directory>
+</VirtualHost>
 ```
-**
+***
 > _Attention, les vidéos vont être uploadées dans le répertoire « média ». Il faut donc prévoir de l'espace disque pour ce répertoire et **donner le droit en lecture et en écriture** à l'utilisateur web (www-data)_
-** 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo chown -R www-data:www-data media/
 ```
 
-** Activer le vhost **
+**Activer le vhost**
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo a2ensite pod  Enabling site pod.  To activate the new configuration, you need to run:    service apache2 reload(django_pod)pod@podvm:~/django_projects/pod/pod_project$ service apache2 reload  [ ok ] Reloading web server config: apache2.(django_pod)pod@podvm:~/django_projects/pod/pod_project$
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo a2ensite pod
+  Enabling site pod.
+  To activate the new configuration, you need to run:
+    service apache2 reload
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ service apache2 reload
+  [ ok ] Reloading web server config: apache2.
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$
 ```
 #### NGINX en frontal
 
@@ -138,7 +178,8 @@ fastcgi_split_path_info ^()(.*)$;
 
 ### Environnement virtuel
 Nous avons mis en place un environnement contenant toutes les applciations python nécessaire aux fonctionnement de la plateforme, lors de la mise en production, il faut que le frontal web ait accès à cet environnement. Nous allons donc mettre en place un lien symbolique.
-```sh￼(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s home/pod/.virtualenvs /var/www/.v
+```sh
+￼(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s home/pod/.virtualenvs /var/www/.v
 ```
 
 ### Fichier static
@@ -163,17 +204,21 @@ La commande ci-apres permet de les centraliser pour que ces fichiers soient dist
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
 ```
 
-** Attention, il faudra donc repeter cette commande lors de chaque mise en production. **
+**Attention, il faudra donc repeter cette commande lors de chaque mise en production.**
 ```sh
-workon django_podcd django_projectscd pod/pod_project/./manage.py collectstatic
+workon django_pod
+cd django_projects
+cd pod/pod_project/
+./manage.py collectstatic
 ```
 
 ### Relance du serveur et tests finaux
 
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo service apache2 restart  [ ok ] Restarting web server: apache2 ... waiting
-  
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo service apache2 restart
+  [ ok ] Restarting web server: apache2 ... waiting
 ```
 
-Bien vérifier l'ajout d'une vidéo et son encodage.
+Refaire les tests de fonctionnement.
+> Bien vérifier l'ajout d'une vidéo et son encodage.
 
