@@ -246,13 +246,25 @@ Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://
 _Utilisé pour l'encodage des vidéos._
 
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ su  Mot de passe :root:/home/pod/django_projects/pod/pod_project# cd /usr/local/root:/usr/local# mkdir ffmpeg && cd ffmpegroot:/usr/local/ffmpeg# wgethttp://ffmpeg.gusari.org/static/64bit/ffmpeg.static.64bit.latest.tar.gzroot:/usr/local/ffmpeg# tar xvzf ffmpeg.static.64bit.latest.tar.gzroot:/usr/local/ffmpeg# ls -l  total 63180  -rwxr-xr-x 1 root root  23366216 mai  18 06:10 ffmpeg  -rw-r--r-- 1 root staff 18014862 mai  19 06:07 ffmpeg.static.64bit.latest.tar.gz  -rwxr-xr-x 1 root root  23307336 mai  18 06:10 ffprobe
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ su
+  Mot de passe :
+root:/home/pod/django_projects/pod/pod_project# cd /usr/local/
+root:/usr/local# mkdir ffmpeg && cd ffmpeg
+root:/usr/local/ffmpeg# wget
+http://ffmpeg.gusari.org/static/64bit/ffmpeg.static.64bit.latest.tar.gz
+root:/usr/local/ffmpeg# tar xvzf ffmpeg.static.64bit.latest.tar.gz
+root:/usr/local/ffmpeg# ls -l
+  total 63180
+  -rwxr-xr-x 1 root root  23366216 mai  18 06:10 ffmpeg
+  -rw-r--r-- 1 root staff 18014862 mai  19 06:07 ffmpeg.static.64bit.latest.tar.gz
+  -rwxr-xr-x 1 root root  23307336 mai  18 06:10 ffprobe
 
 ```
 _Si “ffmpeg” et “ffprobe” n'ont pas les droits d'éxecution pour tout le monde mettez à jour les droits_
 
 ```sh
-￼root@:/usr/local/ffmpeg# chmod 755 ffmpegroot@:/usr/local/ffmpeg# chmod 755 ffprobe
+￼root@:/usr/local/ffmpeg# chmod 755 ffmpeg
+root@:/usr/local/ffmpeg# chmod 755 ffprobe
 ```
 
 ### Elasticsearch
@@ -287,7 +299,8 @@ path:
 ```
 
 ### Optionnel : Memcached
-```shroot@podvm:~# aptitude install memcached
+```sh
+root@podvm:~# aptitude install memcached
 ```
 
 ## Traduction
@@ -298,7 +311,8 @@ root@podvm:~# aptitude install gettext
 ```
 revenir ensuite en tant qu'utilisateur pod (ctrl+d)
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir locale(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ls -l
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir locale
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ls -l
   total 956
   drwxr-xr-x 7 pod pod   4096 mai   19 16:00 core
   -rw-r--r-- 1 pod pod 215040 mai   19 16:02 db.sqlite3
@@ -326,7 +340,9 @@ Sinon, une version traduite peut etre téléchargée directement sur sourcesup d
 Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project/locale/fr/LC_MESSAGES$ cd ../../..(django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py compilemessages  processing file django.po in /home/semm/django_projects/pod/pod_project/locale/fr/LC_MESSAGES
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/locale/fr/LC_MESSAGES$ cd ../../..
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py compilemessages
+  processing file django.po in /home/pod/django_projects/pod/pod_project/locale/fr/LC_MESSAGES
 ```
 
 ## Thème
@@ -356,7 +372,7 @@ drwxr-sr-x 4 pod pod 4096 mars  11 17:14 video-js
 Vous pouvez ensuite le modifier, remplacer les images par défaut et renseigner au fur et à mesure le settings.py. 
 _La plupart des modifications seront à faire dans le répertoire theme._
 ```sh
-semm@semmserv73:~/django_projects/pod/pod_project/core/static$ ll NEW_THEME/theme/
+pod@podvm:~/django_projects/pod/pod_project/core/static$ ll NEW_THEME/theme/
 total 108
 -rw-r--r-- 1 pod pod  1527 mars  21 15:44 admin.css
 -rwxr-xr-x 1 pod pod 19846 mars  21 15:44 binding_dark.png
@@ -374,12 +390,15 @@ total 108
 Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser à ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
 ### HEADER ET FOOTER
-D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et de modifier les fichier header et footer s'y trouvant.
+
+D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et de modifier les fichier header et footer s'y trouvant.
 Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
 
 ### VERIFICATION
-N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure
-A ce niveau, vous devriez avoir le site en français et en anglais et voir l'ensemble de la page d'accueil.
+
+N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure
+
+A ce niveau, vous devriez avoir le site en français et en anglais et voir l'ensemble de la page d'accueil.
 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
