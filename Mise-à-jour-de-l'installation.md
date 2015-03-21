@@ -1,38 +1,58 @@
 ## Mise à jour
-Procédure de mise en production
+_Vous trouverez ci-après différentes étapes pour mettre à jour votre installation de Pod._
+**Attention, effectuez bien toutes les sauvegardes notament de base de données.**
 
-Ceci détermine la suite d'étapes à suivre pour mettre à jour Pod sur le serveur de production.
 
-    Copie du dossier de la version de production
 
-cp -r pod pod.next
+1. Copie du dossier de la version de production (pour sauvegarde)
+```sh
+pod@podvm:~/django_projects$ cp -r pod pod_next
+```
+1.Bis
+Vous pouvez sauvegardez vos éventuelles modifications des fichiers
+```sh
+pod@podvm:~/django_projects$ cd pod_next
+pod@podvm:~/django_projects$ git diff > modifs.txt
+```
 
-    Mise à jour de la copie
+2. Mise à jour de la copie
+```sh
+pod@podvm:~/django_projects$ cd pod_next
+pod@podvm:~/django_projects/pod_next$ git pull origin master
+```
 
-git pull renater
+3. Mise a jour des paquets et de la bdd
+_la premiere commande permet de se placer dans l'environnement virtuel python
+```sh
+pod@podvm:~/django_projects/pod_next$ workon django_pod
+(django_pod)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
+(django_pod)pod@podvm:~/django_projects/pod_next$ cd pod_projects
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py syncdb
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py migrate
+```
 
-    Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings.py)
+4. Verification du fonctionnement
+_Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings.py)_
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
+```
 
-python manage.py runserver XXXX.XXXX.XXXX.XXXX:8000
+Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
 
-    Réalisations de tests fonctionnels
-    Si tout s'est bien passé, on supprime la copie avant de passer à la suite
 
-rm -rf pod.next
+> Si tout est ok, on supprime la copie (rm -rf pod_next), on recréé une copie "point de restauration" (cp -r pod pod.back.YYYY-MM-DD)
 
-    Création d'un “point de restauration” sur la version actuellement utilisée de Pod et de sa BDD
 
-cp -r pod pod.back.YYYY-MM-DD
+> **Attention**, vérification qu'aucun encodage ne se déroule avant de remancer le frontal web avant de le redemarrer au risque d'arreter l'encodage (ps auxf | grep ffmpeg)
 
-    Vérification qu'aucun encodage ne se déroule actuellement
+> mettre le frontal web en maintenance (changement de vhost, tout rediriger vers un html etc.)
 
-ps auxf | grep ffmpeg
+> Mise à jour de la version de production : reprendre les étapes 2, 3 et 4
 
-    Mise à jour de la version de production
+> Vérifier les modifications spécifiques à la version de Pod si besoin (settings.py, custom, urls-perso.py, etc…)
 
-git pull
+> Lancement du collecstatic
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
+```
 
-    Modifications spécifiques à la version de Pod si besoin (settings.py, urls-perso.py, etc…)
-    Lancement du collecstatic
-
-python manage.py collectstatic

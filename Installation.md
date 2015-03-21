@@ -387,7 +387,9 @@ Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://
 --------------------
 
 > Avant la mise en production, il faut vérifier le fonctionnement de la plateforme dont l'ajout d'une vidéo, son encodage et sa suppression. 
+
 > Attention, pour ajouter une vidéo, Il faut se rendre dans la partie administration de la plateforme pour créer au moins un type de vidéo (champs obligatoire)
+
 > il faut verifier l'authentification CAS, le moteur de recherche etc.
 
 --------------------
