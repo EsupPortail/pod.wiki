@@ -371,7 +371,7 @@ total 108
 Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser à ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
 ### HEADER ET FOOTER
-D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut créer un dossier dans le dossier templates (ou utiliser “custom” existant en modifiant son contenu) et dans ce dossier placer vos templates header.html et footer.html. 
+D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et de modifier les fichier header et footer s'y trouvant.
 Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
 
 ### VERIFICATION
