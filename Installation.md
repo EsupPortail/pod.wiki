@@ -74,8 +74,8 @@ _on récupère les sources https://github.com/ptitloup/pod:_
 (django_pod)pod@podvm:~$ ls -ld /usr/local/django_projects
 drwxr-sr-x 2 pod pod 4096 mars  13 10:02 /usr/local/django_projects
 (django_pod)pod@podvm:~$ cd django_projects
-(django_pod)pod@podvm:~/django_projects$ git clone
-https://github.com/ptitloup/pod.git
+(django_pod)pod@podvm:~/django_projects$ git clone https://github.com/ptitloup/pod.git
+
 Cloning into 'pod'...
 remote: Counting objects: 350, done.
 remote: Compressing objects: 100% (277/277), done.
@@ -92,20 +92,28 @@ Resolving deltas: 100% (66/66), done.
 ### Paramétrage
 _il faut faire une copie des fichiers de configuration._
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l  total 32  -rwxr-xr-x 1 pod pod 1990 avril 25 17:24 ckeditor.py  -rwxr-xr-x 1 pod pod    0 avril 25 17:24 __init__.py  -rwxr-xr-x 1 pod pod 4945 avril 25 17:24 ISOLanguageCodes.py  -rwxr-xr-x 1 pod pod 8173 avril 25 17:24 settings-sample.py  -rwxr-xr-x 1 pod pod 4612 avril 25 17:24 urls.py  -rwxr-xr-x 1 pod pod  899 avril 25 17:24 wsgi-sample.py
+(django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l
+  total 32
+  -rwxr-xr-x 1 pod pod 1990 avril 25 17:24 ckeditor.py
+  -rwxr-xr-x 1 pod pod    0 avril 25 17:24 __init__.py
+  -rwxr-xr-x 1 pod pod 4945 avril 25 17:24 ISOLanguageCodes.py
+  -rwxr-xr-x 1 pod pod 8173 avril 25 17:24 settings-sample.py
+  -rwxr-xr-x 1 pod pod 4612 avril 25 17:24 urls.py
+  -rwxr-xr-x 1 pod pod  899 avril 25 17:24 wsgi-sample.py
 ```
 
-_On commence par le fichier "wsgi-sample.py" _
-￼```sh
+_On commence par le fichier **wsgi-sample.py**_
+```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp wsgi-sample.py wsgi.py
 ```
 
 _Pour ce fichier, si vous avez suivi cette documentation et que vous n'avez ni changé les répertoires ni le nom de l'environnement virtuel, alors vous n'aez rien a changé dans ce fichier_
 
 _Ensuite, on fait de même pour le fichier de configuration principal_
-￼```sh
-￼(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings-sample.py settings.py
-￼```
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings-sample.py settings.py
+```
 Dans ce fichier, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode developpement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
 Allowed hosts doit contenir la ou les adresses de connexion à la plateforme.
 media_root est le chemin pour acceder aux fichiers media. C'est dans ce repertore que vont etre stoqués les videos et leur encodage.
@@ -114,28 +122,120 @@ Pour finir, il faut personnaliser les variables de template et d'etablissement.
 
 ### Validation de la configuration et lancement du serveur
 
-￼```sh
-￼(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cd ..(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.pyrunserverValidating models...0 errors foundMarch 13, 2015 - 10:36:25Django version 1.6.2, using settings 'pod_project.settings'Starting development server at http://127.0.0.1:8000/Quit the server with CONTROL-C.
-￼```
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cd ..
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver
+Validating models...
+0 errors found
+March 13, 2015 - 10:36:25
+Django version 1.6.2, using settings 'pod_project.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+```
 
 ### Base de données
 
 En développement, la base de données est en sqlite, elle va nous permettre de tester le fonctionnement de la plateforme avant sa mise en production
-En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-apres pour cette mise en place)
+
+En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-apres pour cette mise en place).
+
 Lors de la creation de la bdd avec la ligne ci-apres, l'invite de commande va demander de créer un super utilisateur, il faut le créer mais le username doit etre **"root"**
-￼```sh
+
+```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$  python manage.py
-syncdbSyncing...Creating tables ...Creating table django_admin_logCreating table auth_permissionCreating table auth_group_permissionsCreating table auth_groupCreating table auth_user_groupsCreating table auth_user_user_permissionsCreating table auth_userCreating table django_content_typeCreating table django_sessionCreating table south_migrationhistoryCreating table django_siteCreating table django_flatpage_sitesCreating table django_flatpageCreating table taggit_templatetags_amodelYou just installed Django's auth system, which means you don't have anysuperusers defined.Would you like to create one now? (yes/no): yesUsername (leave blank to use 'pod'): rootEmail address: nicolas.can@univ-lille1.frPassword:Password (again):No handlers could be found for logger "core.models"*****Unexpected error link :<class 'django.db.utils.OperationalError'> - nosuch table: filer_folderSuperuser created successfully.Installing custom SQL ...Installing indexes ...Installed 0 object(s) from 0 fixture(s)Synced:> django.contrib.admin￼￼￼￼> django.contrib.auth> django.contrib.contenttypes> django.contrib.sessions> django.contrib.messages> django.contrib.staticfiles> south> django.contrib.sites> django.contrib.flatpages> ckeditor> django_cas_gateway> taggit_templatetags> jquery> haystack> bootstrap3> modeltranslationNot synced (use migrations): - filer - easy_thumbnails - taggit- pods - core(use ./manage.py migrate to migrate these)
+
+syncdb
+Syncing...
+Creating tables ...
+Creating table django_admin_log
+Creating table auth_permission
+Creating table auth_group_permissions
+Creating table auth_group
+Creating table auth_user_groups
+Creating table auth_user_user_permissions
+Creating table auth_user
+Creating table django_content_type
+Creating table django_session
+Creating table south_migrationhistory
+Creating table django_site
+Creating table django_flatpage_sites
+Creating table django_flatpage
+Creating table taggit_templatetags_amodel
+You just installed Django's auth system, which means you don't have any
+superusers defined.
+Would you like to create one now? (yes/no): yes
+Username (leave blank to use 'pod'): root
+Email address: nicolas.can@univ-lille1.fr
+Password:
+Password (again):
+No handlers could be found for logger "core.models"
+*****Unexpected error link :<class 'django.db.utils.OperationalError'> - no
+such table: filer_folder
+Superuser created successfully.
+Installing custom SQL ...
+Installing indexes ...
+Installed 0 object(s) from 0 fixture(s)
+Synced:
+> django.contrib.admin
+> django.contrib.auth
+> django.contrib.contenttypes
+> django.contrib.sessions
+> django.contrib.messages
+> django.contrib.staticfiles
+> south
+> django.contrib.sites
+> django.contrib.flatpages
+> ckeditor
+> django_cas_gateway
+> taggit_templatetags
+> jquery
+> haystack
+> bootstrap3
+> modeltranslation
+Not synced (use migrations):
+ - filer
+ - easy_thumbnails
+ - taggit
+ - pods
+ - core
+(use ./manage.py migrate to migrate these)
 ```
 
 le message *Unexpected error link :<class 'django.db.utils.OperationalError'> - no such table: filer_folder est normal… la table sera créée avec le migrate.
-_Migration des tables :_￼```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ./manage.py migrateRunning migrations for filer: - Migrating forwards to0014_auto__add_field_image_related_url__chg_field_file_name. > filer:0001_initial > filer:0002_rename_file_field > filer:0003_add_description_field... > easy_thumbnails:0016_auto__add_thumbnaildimensions - Loading initial data for easy_thumbnails.Installed 0 object(s) from 0 fixture(s)Running migrations for taggit:...￼￼￼> pods:0001_initial > ... - Loading initial data for pods.Installed 0 object(s) from 0 fixture(s)Running migrations for core: - Migrating forwards to 0001_initial. > core:0001_initial - Loading initial data for core.Installed 9 object(s) from 1 fixture(s)
-```_On relance le serveur de test pour vérifier le fonctionnement._
-￼```sh
+
+_Migration des tables :_
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ./manage.py migrate
+Running migrations for filer:
+ - Migrating forwards to
+0014_auto__add_field_image_related_url__chg_field_file_name.
+ > filer:0001_initial
+ > filer:0002_rename_file_field
+ > filer:0003_add_description_field
+...
+ > easy_thumbnails:0016_auto__add_thumbnaildimensions
+ - Loading initial data for easy_thumbnails.
+Installed 0 object(s) from 0 fixture(s)
+Running migrations for taggit:
+...￼￼
+ > pods:0001_initial
+ > ...
+ - Loading initial data for pods.
+Installed 0 object(s) from 0 fixture(s)
+Running migrations for core:
+ - Migrating forwards to 0001_initial.
+ > core:0001_initial
+ - Loading initial data for core.
+Installed 9 object(s) from 1 fixture(s)
+```
+_On relance le serveur de test pour vérifier le fonctionnement._
+vous pouvez indiquer soit l'adresse IP de la machine soit son nom DNS.
+```sh
 (django_pod):~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
-￼```
-Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP/NOM_DNS:8080
+```
+
+Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
 
 ## Installation tierce
 
