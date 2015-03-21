@@ -85,4 +85,27 @@ Resolving deltas: 100% (66/66), done.
 ```
 
 ### Paramétrage
+_il faut faire une copie des fichiers de configuration._
+```sh
+(django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l  total 32  -rwxr-xr-x 1 pod pod 1990 avril 25 17:24 ckeditor.py  -rwxr-xr-x 1 pod pod    0 avril 25 17:24 __init__.py  -rwxr-xr-x 1 pod pod 4945 avril 25 17:24 ISOLanguageCodes.py  -rwxr-xr-x 1 pod pod 8173 avril 25 17:24 settings-sample.py  -rwxr-xr-x 1 pod pod 4612 avril 25 17:24 urls.py  -rwxr-xr-x 1 pod pod  899 avril 25 17:24 wsgi-sample.py
+```
+
+_On commence par le fichier "wsgi-sample.py"_￼```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp wsgi-sample.py wsgi.py
+```
+_Pour ce fichier, si vous avez suivi cette documentation et que vous n'avez ni changé les répertoires ni le nom de l'environnement virtuel, alors vous n'aez rien a changé dans ce fichier_
+
+_Ensuite, on fait de même pour le fichier de configuration principal_
+￼```sh
+￼(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings-sample.py settings.py
+￼```
+Dans ce fichier, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode developpement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
+Allowed hosts doit contenir la ou les adresses de connexion à la plateforme.
+media_root est le chemin pour acceder aux fichiers media. C'est dans ce repertore que vont etre stoqués les videos et leur encodage.
+Il faut ensuite configurer le mail, le cas et eventuellement le ldpa.
+Pour finir, il faut personnaliser les variables de template et d'etablissement.
+
+
+
+
 
