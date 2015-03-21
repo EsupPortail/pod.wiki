@@ -3,6 +3,8 @@
 * Matériel: 
  * Lille1: serveur dédié 8coeur/8go de ram
  * Valenciennes: VM 4vcpu et 8g RAM
+ * CNAM (Paris) : VM Debian(wheezy) - Ram 16Go ajustable et CPU 2x2 cores ajustable
+ * Nice : ...
 
 ### Creation d'un nouvel utilisateur
 ```sh
@@ -318,7 +320,8 @@ la commande ci-après va créer un fichier nommé django.po avec toutes les phra
   -rw-r--r-- 1 pod pod 61855 mai   19 16:43 django.po
 ```
 Ce fichier peut etre édité directement (avec vim ou poedit).
-Sinon, une version traduite peut etre téléchargée directement sur sourcesup dans la partie document.
+Sinon, une version traduite peut etre téléchargée directement sur sourcesup dans la partie document. Voici le lien :
+[https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651](https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651)
 
 Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
