@@ -58,6 +58,78 @@ On repasse en pod et on crée les tables dans la bases de données :
 ### Serveur Web en Frontal
 #### Apache
 
+** Installation des paquets **
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo aptitude install apache2 apache2.2-common apache2-mpm-prefork apache2-utils libexpat1 libapache2-mod-wsgi
+```
 
+** Création du virtual host **
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo vim /etc/apache2/sites-available/pod
+```
 
+_Voici un exemple de vhost :_
+_Attention, les données sont à modifier selon votre installation_
+```sh
+<VirtualHost *:80>      ServerAdmin nicolas.can@univ-lille1.fr      ServerName pod.univ.fr      ServerAlias pod      WSGIDaemonProcess pod      WSGIProcessGroup pod      WSGIScriptAlias //home/pod/django_projects/pod/pod_project/pod_project/wsgi.py      Alias /static/ /home/pod/django_projects/pod/pod_project/static/          <Location "/static/">              Options -Indexes      </Location>      Alias /media/ /var/pod/media/          <Location "/media/">              Options -Indexes      </Location>      <Directory /home/pod/django_projects/pod/pod_project/static/>              Order deny,allow              Allow from all              Options FollowSymLinks              AllowOverride None      </Directory>      <LocationMatch "\.(jpg|css|gif|pdf|ico)$">      SetHandler None      </LocationMatch>      AddType video/mp4  .mp4      AddType video/webm .webm      ErrorLog ${APACHE_LOG_DIR}/pod-error.log      CustomLog ${APACHE_LOG_DIR}/pod-access.log combined      <Directory /home/pod/django_projects/pod/pod_project/pod_project>                  <Files wsgi.py>                        Order deny,allow                        Allow from all                </Files>    </Directory></VirtualHost>
+```
+**
+> _Attention, les vidéos vont être uploadées dans le répertoire « média ». Il faut donc prévoir de l'espace disque pour ce répertoire et **donner le droit en lecture et en écriture** à l'utilisateur web (www-data)_
+** 
+
+** Activer le vhost **
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo a2ensite pod  Enabling site pod.  To activate the new configuration, you need to run:    service apache2 reload(django_pod)pod@podvm:~/django_projects/pod/pod_project$ service apache2 reload  [ ok ] Reloading web server config: apache2.(django_pod)pod@podvm:~/django_projects/pod/pod_project$
+```
+#### NGINX en frontal
+
+**Installation de NGINX**
+
+https://code.djangoproject.com/wiki/DjangoAndNginx
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo aptitude install nginx python-flup
+```
+Dans le répertoire du projet django lancer le fastcgi :
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python ./manage.py runfcgi host=127.0.0.1 port=8080
+```
+Créer les fichiers de configurations de NGINX pour votre projet, ici on va appeler le projet pod:
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo touch /etc/nginx/sites-available/pod.conf
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s /etc/nginx/sites-available/sample_project.conf /etc/nginx/sites-enabled/pod.conf
+```
+Configuration minimale du fichier pod.conf
+```sh
+server {
+  listen 80;
+  server_name myhostname.com;
+  access_log /var/log/nginx/pod.access.log;
+  error_log /var/log/nginx/pod.error.log;
+
+  # https://docs.djangoproject.com/en/dev/howto/static-files/#serving-static-files-in-production
+  location /static/ { # STATIC_URL
+      alias /home/www/myhostname.com/static/; # STATIC_ROOT
+      expires 30d;
+  }
+
+  location /media/ { # MEDIA_URL
+      alias /home/www/myhostname/static/; # MEDIA_ROOT
+      expires 30d;
+  }
+
+  location / {
+      include fastcgi_params;
+      fastcgi_pass 127.0.0.1:8080;
+  }
+}
+```
+Relancer nginx :
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo /etc/init.d/nginx reload
+```
+Si les urls ne fonctionnent pas rajouter dans le fichier pod.conf dans location /
+```sh
+fastcgi_split_path_info ^()(.*)$;
+```
 
