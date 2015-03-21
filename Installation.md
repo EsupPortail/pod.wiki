@@ -232,12 +232,63 @@ Installed 9 object(s) from 1 fixture(s)
 _On relance le serveur de test pour vérifier le fonctionnement._
 vous pouvez indiquer soit l'adresse IP de la machine soit son nom DNS.
 ```sh
-(django_pod):~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
 ```
 
 Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
 
 ## Installation tierce
+
+### FFMPEG
+
+_Utilisé pour l'encodage des vidéos._
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ su  Mot de passe :root:/home/pod/django_projects/pod/pod_project# cd /usr/local/root:/usr/local# mkdir ffmpeg && cd ffmpegroot:/usr/local/ffmpeg# wgethttp://ffmpeg.gusari.org/static/64bit/ffmpeg.static.64bit.latest.tar.gzroot:/usr/local/ffmpeg# tar xvzf ffmpeg.static.64bit.latest.tar.gzroot:/usr/local/ffmpeg# ls -l  total 63180  -rwxr-xr-x 1 root root  23366216 mai  18 06:10 ffmpeg  -rw-r--r-- 1 root staff 18014862 mai  19 06:07 ffmpeg.static.64bit.latest.tar.gz  -rwxr-xr-x 1 root root  23307336 mai  18 06:10 ffprobe
+
+```
+_Si “ffmpeg” et “ffprobe” n'ont pas les droits d'éxecution pour tout le monde mettez à jour les droits_
+```sh
+￼root@:/usr/local/ffmpeg# chmod 755 ffmpegroot@:/usr/local/ffmpeg# chmod 755 ffprobe
+```
+
+### Elasticsearch
+
+_Moteur de recherche_
+
+Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supérieur, vous pouvez l'installer.
+```sh
+root:~# aptitude install openjdk-7-jre-headless
+```
+Il faut se rendre sur cette page et suivre les instructions pour son installation :
+![Elasticsearch setup repository](http://www.elastic.co/guide/en/elasticsearch/reference/current/setup-repositories.html)
+
+Il faut ensuite modifier le fichier de configuration d'elastic search pour le paramétrer.
+Exemple de parametres :
+```
+# Unicast Discovery (disable multicast)
+discovery.zen.ping.multicast.enabled: false
+discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
+
+# Name your cluster here to whatever.
+# My machine is called "Venus", so...
+cluster:
+  name: venus
+
+network:
+  host: 127.0.0.1
+
+path:
+  logs: /usr/local/var/log
+  data: /usr/local/var/data
+```
+
+### Optionnel : Memcached
+```shroot:~# aptitude install memcached
+```
+
+## Traduction
+
 
 
 
