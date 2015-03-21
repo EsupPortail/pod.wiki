@@ -84,6 +84,11 @@ Receiving objects: 100% (350/350), 2.07 MiB | 972 KiB/s, done.
 Resolving deltas: 100% (66/66), done.
 ```
 
+### Installation de toutes les librairies python :
+```sh
+(django_pod)pod@podvm:~/django_projects/pod$ pip install -r requirements.txt
+```
+
 ### Paramétrage
 _il faut faire une copie des fichiers de configuration._
 ```sh
@@ -105,7 +110,32 @@ media_root est le chemin pour acceder aux fichiers media. C'est dans ce repertor
 Il faut ensuite configurer le mail, le cas et eventuellement le ldpa.
 Pour finir, il faut personnaliser les variables de template et d'etablissement.
 
+### Validation de la configuration et lancement du serveur
 
+￼```sh
+￼(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cd ..(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.pyrunserverValidating models...0 errors foundMarch 13, 2015 - 10:36:25Django version 1.6.2, using settings 'pod_project.settings'Starting development server at http://127.0.0.1:8000/Quit the server with CONTROL-C.
+￼```
+
+### Base de données
+
+En développement, la base de données est en sqlite, elle va nous permettre de tester le fonctionnement de la plateforme avant sa mise en production
+En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-apres pour cette mise en place)
+Lors de la creation de la bdd avec la ligne ci-apres, l'invite de commande va demander de créer un super utilisateur, il faut le créer mais le username doit etre **"root"**
+￼```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$  python manage.py
+syncdbSyncing...Creating tables ...Creating table django_admin_logCreating table auth_permissionCreating table auth_group_permissionsCreating table auth_groupCreating table auth_user_groupsCreating table auth_user_user_permissionsCreating table auth_userCreating table django_content_typeCreating table django_sessionCreating table south_migrationhistoryCreating table django_siteCreating table django_flatpage_sitesCreating table django_flatpageCreating table taggit_templatetags_amodelYou just installed Django's auth system, which means you don't have anysuperusers defined.Would you like to create one now? (yes/no): yesUsername (leave blank to use 'pod'): rootEmail address: nicolas.can@univ-lille1.frPassword:Password (again):No handlers could be found for logger "core.models"*****Unexpected error link :<class 'django.db.utils.OperationalError'> - nosuch table: filer_folderSuperuser created successfully.Installing custom SQL ...Installing indexes ...Installed 0 object(s) from 0 fixture(s)Synced:> django.contrib.admin￼￼￼￼> django.contrib.auth> django.contrib.contenttypes> django.contrib.sessions> django.contrib.messages> django.contrib.staticfiles> south> django.contrib.sites> django.contrib.flatpages> ckeditor> django_cas_gateway> taggit_templatetags> jquery> haystack> bootstrap3> modeltranslationNot synced (use migrations): - filer - easy_thumbnails - taggit- pods - core(use ./manage.py migrate to migrate these)
+```
+
+le message *Unexpected error link :<class 'django.db.utils.OperationalError'> - no such table: filer_folder est normal… la table sera créée avec le migrate.
+_Migration des tables :_￼```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ./manage.py migrateRunning migrations for filer: - Migrating forwards to0014_auto__add_field_image_related_url__chg_field_file_name. > filer:0001_initial > filer:0002_rename_file_field > filer:0003_add_description_field... > easy_thumbnails:0016_auto__add_thumbnaildimensions - Loading initial data for easy_thumbnails.Installed 0 object(s) from 0 fixture(s)Running migrations for taggit:...￼￼￼> pods:0001_initial > ... - Loading initial data for pods.Installed 0 object(s) from 0 fixture(s)Running migrations for core: - Migrating forwards to 0001_initial. > core:0001_initial - Loading initial data for core.Installed 9 object(s) from 1 fixture(s)
+```_On relance le serveur de test pour vérifier le fonctionnement._
+￼```sh
+(django_pod):~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
+￼```
+Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP/NOM_DNS:8080
+
+## Installation tierce
 
 
 
