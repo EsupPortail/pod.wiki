@@ -248,6 +248,7 @@ _Utilisé pour l'encodage des vidéos._
 
 ```
 _Si “ffmpeg” et “ffprobe” n'ont pas les droits d'éxecution pour tout le monde mettez à jour les droits_
+
 ```sh
 ￼root@:/usr/local/ffmpeg# chmod 755 ffmpegroot@:/usr/local/ffmpeg# chmod 755 ffprobe
 ```
@@ -261,7 +262,7 @@ Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supé
 root:~# aptitude install openjdk-7-jre-headless
 ```
 Il faut se rendre sur cette page et suivre les instructions pour son installation :
-![Elasticsearch setup repository](http://www.elastic.co/guide/en/elasticsearch/reference/current/setup-repositories.html)
+[Elasticsearch setup repository](http://www.elastic.co/guide/en/elasticsearch/reference/current/setup-repositories.html)
 
 Il faut ensuite modifier le fichier de configuration d'elastic search pour le paramétrer.
 Exemple de parametres :
@@ -288,6 +289,44 @@ path:
 ```
 
 ## Traduction
+
+_la plateforme est par défaut seulement en anglais mais il est possible de la traduire en francais_
+```sh
+root@podvm:~# aptitude install gettext
+```
+revenir ensuite en tant qu'utilisateur pod (ctrl+d)
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir locale(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ls -l
+  total 956
+  drwxr-xr-x 7 pod pod   4096 mai   19 16:00 core
+  -rw-r--r-- 1 pod pod 215040 mai   19 16:02 db.sqlite3
+  drwxr-xr-x 2 pod pod   4096 mai   19 15:59 django_cas_gateway
+  drwxr-xr-x 2 pod pod   4096 mai   19 16:42 locale
+  -rwxr-xr-x 1 pod pod    254 avril 25 17:24 manage.py
+  drwxr-xr-x 2 pod pod   4096 mai   19 16:04 pod_project
+  drwxr-xr-x 5 pod pod   4096 mai   19 16:00 pods
+  -rwxr-xr-x 1 pod pod 730429 avril 25 17:24 schema_bdd.jpg
+```
+
+la commande ci-après va créer un fichier nommé django.po avec toutes les phrases clés de la plateforme qu'il faut traduire.
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py makemessages -l fr
+  processing locale fr
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ cd locale/fr/LC_MESSAGES/
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/locale/fr/LC_MESSAGES$ ls -l
+  total 64
+  -rw-r--r-- 1 pod pod 61855 mai   19 16:43 django.po
+```
+Ce fichier peut etre édité directement (avec vim ou poedit).
+Sinon, une version traduite peut etre téléchargée directement sur sourcesup dans la partie document.
+
+Une fois le fichier renseigné avec les traductions, il faut le compiler.
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/locale/fr/LC_MESSAGES$ cd ../../..(django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py compilemessages  processing file django.po in /home/semm/django_projects/pod/pod_project/locale/fr/LC_MESSAGES
+```
+
+## Thème
 
 
 
