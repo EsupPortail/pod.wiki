@@ -76,6 +76,9 @@ _Attention, les données sont à modifier selon votre installation_
 **
 > _Attention, les vidéos vont être uploadées dans le répertoire « média ». Il faut donc prévoir de l'espace disque pour ce répertoire et **donner le droit en lecture et en écriture** à l'utilisateur web (www-data)_
 ** 
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo chown -R www-data:www-data media/
+```
 
 ** Activer le vhost **
 ```sh
@@ -132,4 +135,45 @@ Si les urls ne fonctionnent pas rajouter dans le fichier pod.conf dans location 
 ```sh
 fastcgi_split_path_info ^()(.*)$;
 ```
+
+### Environnement virtuel
+Nous avons mis en place un environnement contenant toutes les applciations python nécessaire aux fonctionnement de la plateforme, lors de la mise en production, il faut que le frontal web ait accès à cet environnement. Nous allons donc mettre en place un lien symbolique.
+```sh￼(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s home/pod/.virtualenvs /var/www/.v
+```
+
+### Fichier static
+
+Par défaut, chaque application posséde ses propres fichiers statiques (images, css, javascript etc.)
+La commande ci-apres permet de les centraliser pour que ces fichiers soient distribuer plus facilement par le fontal web.
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir static
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ ll
+  total 968
+  drwxr-xr-x 7 pod pod   4096 mai   19 17:12 core
+  -rw-r--r-- 1 pod pod 221184 mai   19 17:12 db.sqlite3
+  drwxr-xr-x 2 pod pod   4096 mai   19 17:05 django_cas_gateway
+  drwxr-xr-x 3 pod pod   4096 mai   19 16:43 locale
+  -rwxr-xr-x 1 pod pod    254 avril 25 17:24 manage.py
+  drwxr-xr-x 5 pod pod   4096 mai   19 17:11 media
+  drwxr-xr-x 2 pod pod   4096 mai   19 17:05 pod_project
+  drwxr-xr-x 5 pod pod   4096 mai   19 16:00 pods
+  -rwxr-xr-x 1 pod pod 730429 avril 25 17:24 schema_bdd.jpg
+  drwxr-xr-x 2 pod pod   4096 mai   19 17:26 static
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
+```
+
+** Attention, il faudra donc repeter cette commande lors de chaque mise en production. **
+```sh
+workon django_podcd django_projectscd pod/pod_project/./manage.py collectstatic
+```
+
+### Relance du serveur et tests finaux
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo service apache2 restart  [ ok ] Restarting web server: apache2 ... waiting
+  
+```
+
+Bien vérifier l'ajout d'une vidéo et son encodage.
 
