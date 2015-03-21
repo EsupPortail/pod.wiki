@@ -285,7 +285,7 @@ path:
 ```
 
 ### Optionnel : Memcached
-```shroot:~# aptitude install memcached
+```shroot@podvm:~# aptitude install memcached
 ```
 
 ## Traduction
@@ -328,6 +328,58 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 ## Thème
 
+### Ajouter un nouveau theme
 
+La plateforme est fournie avec un thème par défaut nommé « LILLE1 », si vous souhaitez le personnaliser, il faut le copier ce thème et renseigner le nom du thème dans le settings.py
+```sh
+pod@podvm:~/django_projects/pod/pod_project$ cd core/static/
+pod@podvm:~/django_projects/pod/pod_project/core/static$ ll
+total 20
+drwxr-sr-x 2 pod pod 4096 mars  11 17:05 images
+drwxr-sr-x 4 pod pod 4096 mars  16 15:47 JS
+drwxr-sr-x 7 pod pod 4096 mars  11 17:14 LILLE1
+drwxr-sr-x 5 pod pod 4096 mars  11 17:14 rangeslider-videojs
+drwxr-sr-x 4 pod pod 4096 mars  11 17:14 video-js
+pod@podvm:~/django_projects/pod/pod_project/core/static$ cp -r LILLE1 NEW_THEME
+pod@podvm:~/django_projects/pod/pod_project/core/static$ ll
+total 24
+drwxr-sr-x 2 pod pod 4096 mars  11 17:05 images
+drwxr-sr-x 4 pod pod 4096 mars  16 15:47 JS
+drwxr-sr-x 7 pod pod 4096 mars  11 17:14 LILLE1
+drwxr-sr-x 7 pod pod 4096 mars  21 15:44 NEW_THEME
+drwxr-sr-x 5 pod pod 4096 mars  11 17:14 rangeslider-videojs
+drwxr-sr-x 4 pod pod 4096 mars  11 17:14 video-js
+```
+Vous pouvez ensuite le modifier, remplacer les images par défaut et renseigner au fur et à mesure le settings.py. 
+_La plupart des modifications seront à faire dans le répertoire theme._
+```sh
+semm@semmserv73:~/django_projects/pod/pod_project/core/static$ ll NEW_THEME/theme/
+total 108
+-rw-r--r-- 1 pod pod  1527 mars  21 15:44 admin.css
+-rwxr-xr-x 1 pod pod 19846 mars  21 15:44 binding_dark.png
+-rw-r--r-- 1 pod pod  1809 mars  21 15:44 lille1_top-01.png
+-rwxr-xr-x 1 pod pod  2415 mars  21 15:44 logo_black_compact.png
+-rwxr-xr-x 1 pod pod  4197 mars  21 15:44 logo_black.png
+-rwxr-xr-x 1 pod pod  3075 mars  21 15:44 logo_compact2.png
+-rwxr-xr-x 1 pod pod  2476 mars  21 15:44 logo_compact.png
+-rwxr-xr-x 1 pod pod  4007 mars  21 15:44 logo.png
+-rw-r--r-- 1 pod pod  2462 mars  21 15:44 logo_white_compact.png
+-rwxr-xr-x 1 pod pod 10969 mars  21 15:44 pod.css
+-rw-r--r-- 1 pod pod 14725 mars  21 15:44 semm.png
+-rwxr-xr-x 1 pod pod 23637 mars  21 15:44 social-buttons.css
+```
+Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser à ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
+### HEADER ET FOOTER
+D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut créer un dossier dans le dossier templates (ou utiliser “custom” existant en modifiant son contenu) et dans ce dossier placer vos templates header.html et footer.html. Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
+
+### VERIFICATION
+N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure
+A ce niveau, vous devriez avoir le site en français et en anglais et voir l'ensemble de la page d'accueil.
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
+```
+
+Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
 
