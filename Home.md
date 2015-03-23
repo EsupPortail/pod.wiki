@@ -1,4 +1,4 @@
 
-- Installation
-- Mise en production
-- Mise à jour
+> - Installation
+> - Mise en production
+> - Mise à jour
