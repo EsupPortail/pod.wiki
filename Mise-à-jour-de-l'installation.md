@@ -33,7 +33,7 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 4 Verification du fonctionnement
 _Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings.py)_
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
 ```
 
 Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
