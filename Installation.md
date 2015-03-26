@@ -8,7 +8,7 @@
 
 ### Creation d'un nouvel utilisateur
 ```sh
-$ useradd pod
+$ adduser pod
 $ apt-get install sudo
 $ adduser pod sudo
 ```
