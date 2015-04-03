@@ -179,7 +179,7 @@ fastcgi_split_path_info ^()(.*)$;
 ### Environnement virtuel
 Nous avons mis en place un environnement contenant toutes les applciations python nécessaire aux fonctionnement de la plateforme, lors de la mise en production, il faut que le frontal web ait accès à cet environnement. Nous allons donc mettre en place un lien symbolique.
 ```sh
-￼(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s home/pod/.virtualenvs /var/www/.v
+￼(django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s /home/pod/.virtualenvs /var/www/.virtualenvs
 ```
 
 ### Fichier static
