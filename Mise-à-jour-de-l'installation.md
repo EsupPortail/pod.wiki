@@ -1,6 +1,6 @@
 ## Mise à jour
 _Vous trouverez ci-après différentes étapes pour mettre à jour votre installation de Pod._
-**Attention, effectuez bien toutes les sauvegardes notament de base de données.**
+**Attention, effectuez bien toutes les sauvegardes notamment de base de données.**
 
 1 Copie du dossier de la version de production (pour sauvegarde)
 ```sh
