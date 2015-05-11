@@ -144,9 +144,8 @@ En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-apres pour 
 Lors de la creation de la bdd avec la ligne ci-apres, l'invite de commande va demander de créer un super utilisateur, il faut le créer mais le username doit etre **"root"**
 
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$  python manage.py
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$  python manage.py syncdb
 
-syncdb
 Syncing...
 Creating tables ...
 Creating table django_admin_log
