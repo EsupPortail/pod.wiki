@@ -20,6 +20,18 @@ root@podvm:$ su
 root@podvm:$ aptitude update￼￼
 root@podvm:$ aptitude install python-pip python-dev build-essential git libmysqlclient-dev graphviz libgraphviz-dev pkg-config libldap2-dev libsasl2-dev libssl-dev libjpeg-dev
 ```
+Installation complémentaire pour python : 
+- python-chardet : Détecteur universel d'encodage de caractères pour Python2
+- python-fpconst : Utilities for handling IEEE 754 floating point special values
+- python-apt : Interface Python pour libapt-pkg
+- python-debian : modules python pour travailler avec des formats de données utilisés dans Debian
+- python-debianbts : Python interface to Debian's Bug Tracking System
+- python-reportbug : modules Python pour interagir avec des systèmes de gestion de bogues
+- python-soappy : SOAP Support for Python
+
+```sh
+root@podvm:$ aptitude install python-chardet python-fpconst python-apt python-debian python-debianbts python-reportbug python-reportbug python-soappy
+```
 
 ### Mise en place de l'environnement virtuel
 _En tant qu'utilisateur pod_
