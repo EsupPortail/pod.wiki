@@ -292,9 +292,7 @@ Il faut se rendre sur cette page et suivre les instructions pour son installatio
 Il faut ensuite modifier le fichier de configuration d'elastic search pour le paramétrer.
 Exemple de parametres :
 ```
-# Unicast Discovery (disable multicast)
-discovery.zen.ping.multicast.enabled: false
-discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
+
 
 # Name your cluster here to whatever.
 # Machine is called "Pod", so...
@@ -302,6 +300,9 @@ cluster.name: pod
 
 node.name: "Pod1"
 
+network.host: 127.0.0.1
+
+# Unicast Discovery (disable multicast)
 discovery.zen.ping.multicast.enabled: false
 discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
 
