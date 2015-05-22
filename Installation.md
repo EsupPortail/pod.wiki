@@ -297,14 +297,16 @@ discovery.zen.ping.multicast.enabled: false
 discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
 
 # Name your cluster here to whatever.
-# My machine is called "Venus", so...
-cluster:
-  name: venus
+# Machine is called "Pod", so...
+cluster.name: pod
 
-network:
-  host: 127.0.0.1
+node.name: "Pod1"
 
-path:
+discovery.zen.ping.multicast.enabled: false
+discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
+
+Vous pouvez egalement changer les paths :
+
   logs: /usr/local/var/log
   data: /usr/local/var/data
 ```
