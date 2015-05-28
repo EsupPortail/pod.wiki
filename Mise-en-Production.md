@@ -77,8 +77,7 @@ _Attention, les données sont à modifier selon votre installation_
       ServerAlias pod
       WSGIDaemonProcess pod
       WSGIProcessGroup pod
-      WSGIScriptAlias /
-/home/pod/django_projects/pod/pod_project/pod_project/wsgi.py
+      WSGIScriptAlias / /home/pod/django_projects/pod/pod_project/pod_project/wsgi.py
       Alias /static/ /home/pod/django_projects/pod/pod_project/static/
           <Location "/static/">
               Options -Indexes
