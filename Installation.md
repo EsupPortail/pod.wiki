@@ -272,7 +272,7 @@ Vous pouvez egalement changer les paths :
 root@podvm:~# aptitude install memcached
 ```
 
-## Traduction
+### Traduction
 
 _la plateforme est par défaut seulement en anglais mais il est possible de la traduire en français_
 ```sh
@@ -359,12 +359,12 @@ total 108
 ```
 Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser é ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
-### HEADER ET FOOTER
+### Header et footer
 
 D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et de modifier les fichier header et footer s'y trouvant.
 Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
 
-### LANCEMENT DES TESTS :
+## lancement des tests
 
 Tout un ensemble de tests dit unitaire ont été ajoutés depuis la version 1.1. Ils permettent de vérifier la création, la lecture, la mise à jour et la suppression d'élément sur la plateforme.
 De plus, selon la configuration, ils vérifient également la connexion Elasticsearch, CAS, LDAP et test un encodage.
@@ -373,7 +373,7 @@ De plus, selon la configuration, ils vérifient également la connexion Elastics
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py test core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
 ```
 
-### ACCES AU SERVEUR VERIFICATION FONCTIONNEMENT CÔTE WEB
+## Serveur de développement
 
 N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure.
 
