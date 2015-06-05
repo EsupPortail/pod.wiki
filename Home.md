@@ -1,4 +1,6 @@
 
+> - [Installation](Installation "installation")
+
 
 Ancienne documention, pour les version 1.0.X and précédentes :
 
