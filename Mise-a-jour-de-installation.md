@@ -24,8 +24,10 @@ pod@podvm:~/django_projects/pod_next$ git pull origin master
 3 Mise a jour des paquets et de la bdd
 
 3.1 Migration 1.0.X vers 1.1 :
-** Pour la mise à jour depuis une version antérieur à 1.1 (par exemple de 1.0.4 à 1.1.0), il faut créer un nvouel environnement virtuel (voir documentation installation) ou supprimer l'ancien (rmvirtualenv ENVNAME) puis le recréer **
-** De plus toujours dans ce cas la, il faut reprendre entierement le settings.py et wsgi.py **
+
+**Pour la mise à jour depuis une version antérieur à 1.1 (par exemple de 1.0.4 à 1.1.0), il faut créer un nvouel environnement virtuel (voir documentation installation) ou supprimer l'ancien (rmvirtualenv ENVNAME) puis le recréer**
+
+**De plus toujours dans ce cas la, il faut reprendre entierement le settings.py et wsgi.py**
 
 ```sh
 (django_pod_new)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
@@ -43,6 +45,7 @@ pod@podvm:~/django_projects/pod_next$ git pull origin master
 ```
 
 3.1 Migration 1.1.X :
+
 _la premiere commande permet de se placer dans l'environnement virtuel python
 ```sh
 pod@podvm:~/django_projects/pod_next$ workon django_pod
