@@ -73,7 +73,9 @@ _Voici un exemple de vhost :_
 _Attention, les données sont à modifier selon votre installation_
 
 > Apache 2.2
+
 ```sh
+
 <VirtualHost *:80>
 
         ServerName pod.univ.fr
@@ -125,10 +127,13 @@ _Attention, les données sont à modifier selon votre installation_
         AddType video/webm      .webm
 
 </VirtualHost>
+
 ```
 
 > Apache 2.4
+
 ```sh
+
 <VirtualHost *:80>
 
         ServerName podmoot.univ.fr
@@ -166,6 +171,7 @@ _Attention, les données sont à modifier selon votre installation_
         </Directory>
 
 </VirtualHost>
+
 ```
 
 
