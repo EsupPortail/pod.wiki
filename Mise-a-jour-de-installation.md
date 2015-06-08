@@ -7,7 +7,7 @@ _Vous trouverez ci-après différentes étapes pour mettre à jour votre install
 pod@podvm:~/django_projects$ cp -r pod pod_next
 ```
 > 1.Bis
-> Vous pouvez sauvegardez vos éventuelles modifications des fichiers
+> Vous pouvez sauvegarder vos éventuelles modifications des fichiers
 ```sh
 pod@podvm:~/django_projects$ cd pod_next
 pod@podvm:~/django_projects$ git diff > modifs.txt
@@ -21,13 +21,13 @@ pod@podvm:~/django_projects$ cd pod_next
 pod@podvm:~/django_projects/pod_next$ git pull origin master
 ```
 
-3 Mise a jour des paquets et de la bdd
+3 Mise à jour des paquets et de la bdd
 
 3.1 Migration 1.0.X vers 1.1 :
 
-**Pour la mise à jour depuis une version antérieur à 1.1 (par exemple de 1.0.4 à 1.1.0), il faut créer un nvouel environnement virtuel (voir documentation installation) ou supprimer l'ancien (rmvirtualenv ENVNAME) puis le recréer**
+**Pour la mise à jour depuis une version antérieur à 1.1 (par exemple de 1.0.4 à 1.1.0), il faut créer un nouvel environnement virtuel (voir documentation installation) ou supprimer l'ancien (rmvirtualenv ENVNAME) puis le recréer**
 
-**De plus toujours dans ce cas la, il faut reprendre entierement le settings.py et wsgi.py**
+**De plus toujours dans ce cas là, il faut reprendre entièrement le settings.py et wsgi.py**
 
 ```sh
 (django_pod_new)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
@@ -46,7 +46,7 @@ pod@podvm:~/django_projects/pod_next$ git pull origin master
 
 3.1 Migration 1.1.X :
 
-_la premiere commande permet de se placer dans l'environnement virtuel python
+_la première commande permet de se placer dans l'environnement virtuel python
 ```sh
 pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
@@ -62,14 +62,14 @@ _Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True 
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
 ```
 
-Vérifier l'acces à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
+Vérifier l'accès à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
 
 -------------------------------------------------
 
-> Si tout est ok, on supprime la copie (rm -rf pod_next), on recréé une copie "point de restauration" (cp -r pod pod.back.YYYY-MM-DD)
+> Si tout est ok, on supprime la copie (rm -rf pod_next), on recrée une copie "point de restauration" (cp -r pod pod.back.YYYY-MM-DD)
 
 
-> **Attention**, vérification qu'aucun encodage ne se déroule avant de remancer le frontal web avant de le redemarrer au risque d'arreter l'encodage (ps auxf | grep ffmpeg)
+> **Attention**, vérification qu'aucun encodage ne se déroule avant de relancer le frontal web avant de le redémarrer au risque d'arrêter l'encodage (ps auxf | grep ffmpeg)
 
 
 > mettre le frontal web en maintenance (changement de vhost, tout rediriger vers un html etc.)
