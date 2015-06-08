@@ -56,6 +56,12 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py collectstatic
 ```
 
+Il convient egalement de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
+par exemple pour pip : 
+ ```sh
+pip install --upgrade pip
+```
+
 4 Verification du fonctionnement
 _Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings.py)_
 ```sh
