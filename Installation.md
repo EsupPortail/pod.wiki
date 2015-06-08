@@ -1,12 +1,12 @@
 ### Pré-requis:
 * Système exploitation: Installation effectuée sur Debian 7.8 64bits - Fonctionne également sur debian jessie (v8)
 * Matériel: 
- * Lille1: serveur dédié 8coeur/8go de ram
- * Valenciennes: VM 4vcpu et 8g RAM
- * CNAM (Paris) : VM Debian(wheezy) - Ram 16Go ajustable et CPU 2x2 cores ajustable
+ * Lille1: serveur dédié 8coeurs/8Go de ram
+ * Valenciennes: VM 4vcpu et 8Go RAM
+ * CNAM (Paris) : VM Debian(wheezy) - Ram 16Go ajustable et CPU 2x2 coeurs ajustable
  * Nice : hébergement chez ovh
 
-### Creation d'un nouvel utilisateur
+### Création d'un nouvel utilisateur
 ```sh
 $ adduser pod
 $ apt-get install sudo
@@ -17,7 +17,7 @@ $ adduser pod sudo
 _En tant que root_
 ```sh
 root@podvm:$ su
-root@podvm:$ aptitude update￼￼
+root@podvm:$ aptitude update
 root@podvm:$ aptitude install python-pip python-dev build-essential git libmysqlclient-dev graphviz libgraphviz-dev pkg-config libldap2-dev libsasl2-dev libssl-dev libjpeg-dev
 ```
 Installation complémentaire pour python : 
@@ -48,7 +48,7 @@ _Ajouter ces deux lignes à la fin :_
     </file>
     
 
-_prendre en compte les modifications :_
+_Prendre en compte les modifications :_
 ```sh
 pod@podvm:$ source .bashrc
 ```
@@ -59,7 +59,7 @@ pod@podvm:$ mkvirtualenv --system-site-packages django_pod
   Installing setuptools, pip...done.
 (django_pod)pod@podvm:$
 ```
-Verification de la présence du répertoire .virtualenvs
+Vérification de la présence du répertoire .virtualenvs
 ```sh
 (django_pod)pod@podvm:$ ls -al
 ...
@@ -82,7 +82,7 @@ _Placez vous dans le répertoire django_projects_
 (django_pod)pod@podvm:~$ cd django_projects
 (django_pod)pod@podvm:~/django_projects$
 ```
-_on récupère les sources https://github.com/SemmLille/pod:_
+_On récupère les sources https://github.com/SemmLille/pod:_
 Attention, si vous devez utiliser un proxy, vous pouvez le spécifier avec cette commande :
 ```sh
 $> git config --global http.proxy http://PROXY:PORT
@@ -137,18 +137,18 @@ _Ensuite, on fait de même pour le fichier de configuration principal : settings
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings-sample.py settings.py
 ```
-Dans ce fichier, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode developpement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
+Dans ce fichier, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode développement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
 De même pour la base de données, il faut utiliser sqlite pour les tests et mysql pour la production.
 Allowed hosts doit contenir la ou les adresses de connexion à la plateforme.
-media_root est le chemin pour acceder aux fichiers media. C'est dans ce répertore que vont etre stoqués les videos et leur encodage.
-Il faut ensuite configurer le mail, le cas et eventuellement le ldap.
-Pour finir, il faut personnaliser les variables de template et d'etablissement.
+media_root est le chemin pour accéder aux fichiers media. C'est dans ce répertore que vont être stockés les vidéos et leur encodage.
+Il faut ensuite configurer le mail, le cas et éventuellement le ldap.
+Pour finir, il faut personnaliser les variables de template et d'établissement.
 
 ### Base de données
 
 En développement, la base de données est en sqlite, elle va nous permettre de tester le fonctionnement de la plateforme avant sa mise en production
 
-En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-apres pour cette mise en place).
+En production, il faudra utiliser du MySql ou du PostgreSql (voir ci-après pour cette mise en place).
 
 
 ```sh
@@ -245,7 +245,7 @@ Il faut se rendre sur cette page et suivre les instructions pour son installatio
 [Elasticsearch setup repository](http://www.elastic.co/guide/en/elasticsearch/reference/current/setup-repositories.html)
 
 Il faut ensuite modifier le fichier de configuration d'elasticsearch pour le paramétrer.
-Exemple de parametres :
+Exemple de paramètres :
 ```
 
 
@@ -261,7 +261,7 @@ network.host: 127.0.0.1
 discovery.zen.ping.multicast.enabled: false
 discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
 
-Vous pouvez egalement changer les paths :
+Vous pouvez également changer les paths :
 
   logs: /usr/local/var/log
   data: /usr/local/var/data
@@ -293,7 +293,7 @@ revenir ensuite en tant qu'utilisateur pod (ctrl+d)
   -rwxr-xr-x 1 pod pod 730429 avril 25 17:24 schema_bdd.jpg
 ```
 
-la commande ci-après va créer un fichier nommé django.po avec toutes les phrases clés de la plateforme qu'il faut traduire.
+La commande ci-après va créer un fichier nommé django.po avec toutes les phrases clés de la plateforme qu'il faut traduire.
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py makemessages -l fr
   processing locale fr
@@ -302,8 +302,8 @@ la commande ci-après va créer un fichier nommé django.po avec toutes les phra
   total 64
   -rw-r--r-- 1 pod pod 61855 mai   19 16:43 django.po
 ```
-Ce fichier peut etre édité directement (avec vim ou poedit).
-Sinon, une version traduite peut etre téléchargée directement sur sourcesup dans la partie document. Voici le lien :
+Ce fichier peut être édité directement (avec vim ou poedit).
+Sinon, une version traduite peut être téléchargée directement sur sourcesup dans la partie document. Voici le lien :
 [https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651](https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651)
 
 Une fois le fichier renseigné avec les traductions, il faut le compiler.
@@ -316,7 +316,7 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 ## Thème
 
-### Ajouter un nouveau theme
+### Ajouter un nouveau thème
 
 La plateforme est fournie avec un thème par défaut nommé « LILLE1 », si vous souhaitez le personnaliser, il faut le copier ce thème et renseigner le nom du thème dans le settings.py
 
@@ -357,17 +357,17 @@ total 108
 -rw-r--r-- 1 pod pod 14725 mars  21 15:44 semm.png
 -rwxr-xr-x 1 pod pod 23637 mars  21 15:44 social-buttons.css
 ```
-Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser é ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
+Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser à ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
 ### Header et footer
 
-D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et de modifier les fichier header et footer s'y trouvant.
+D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et modifier les fichier header et footer s'y trouvant.
 Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
 
 ## lancement des tests
 
-Tout un ensemble de tests dit unitaire ont été ajoutés depuis la version 1.1. Ils permettent de vérifier la création, la lecture, la mise à jour et la suppression d'élément sur la plateforme.
-De plus, selon la configuration, ils vérifient également la connexion Elasticsearch, CAS, LDAP et test un encodage.
+Tout un ensemble de tests dit unitaires ont été ajoutés depuis la version 1.1. Ils permettent de vérifier la création, la lecture, la mise à jour et la suppression d'éléments sur la plateforme.
+De plus, selon la configuration, ils vérifient également la connexion Elasticsearch, CAS, LDAP et testent un encodage.
 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py test core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
@@ -377,7 +377,7 @@ De plus, selon la configuration, ils vérifient également la connexion Elastics
 
 N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure.
 
-A ce niveau, vous devriez avoir le site en français et en anglais et voir l'ensemble de la page d'accueil.
+À ce niveau, vous devriez avoir le site en français et en anglais et voir l'ensemble de la page d'accueil.
 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
@@ -389,8 +389,8 @@ Vérifier l'accès à la plateforme en saisissant les paramètres fournis http:/
 
 > Avant la mise en production, il faut vérifier le fonctionnement de la plateforme dont l'ajout d'une vidéo, son encodage et sa suppression. 
 
-> Attention, pour ajouter une vidéo, Il faut se rendre dans la partie administration de la plateforme pour créer au moins un type de vidéo (champs obligatoire)
+> Attention, pour ajouter une vidéo, Il faut se rendre dans la partie administration de la plateforme pour créer au moins un type de vidéo (champs obligatoires)
 
-> il faut verifier l'authentification CAS, le moteur de recherche etc.
+> il faut vérifier l'authentification CAS, le moteur de recherche etc.
 
 --------------------
