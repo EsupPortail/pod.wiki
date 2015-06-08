@@ -1,15 +1,15 @@
 ## Mise en production
 ### Base de données
 
-Lors de la mise en production, il est conseillé d'utiliser une base de donénes MySql ou PostgreSql.
+Lors de la mise en production, il est conseillé d'utiliser une base de données MySql ou PostgreSql.
 
 Si vous n'avez pas de serveur existant, voici un exemple de mise en place MySql :
 ```sh
 root@podvm:~# aptitude install mysql-server mysql-client phpmyadmin
 ```
-La base de données pour l'application a été créé via phpmyadmin avec comme utilisateur pod et la base de données pod.
+La base de données pour l'application a été créée via phpmyadmin avec comme utilisateur pod et la base de données pod.
 
-2° methode sans phpmyadmin :
+2° méthode sans phpmyadmin :
 Installer mysql (installation en root):
 ```sh
 root@podvm:~# aptitude install mysql-server mysql-client
@@ -20,7 +20,7 @@ root@podvm:~# aptitude install mysql-server mysql-client
 user = root
 password = 'celui choisi à l'installation de mysql'
 ```
-Créer la base de données que nous appelerons 'pod' :
+Créer la base de données que nous appellerons 'pod' :
 ```sh
 root@podvm:~# mysqladmin create pod
 ```
@@ -204,7 +204,7 @@ Dans le répertoire du projet django lancer le fastcgi :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python ./manage.py runfcgi host=127.0.0.1 port=8080
 ```
-Créer les fichiers de configurations de NGINX pour votre projet, ici on va appeler le projet pod:
+Créer les fichiers de configurations de NGINX pour votre projet, ici on va appeler le projet pod :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo touch /etc/nginx/sites-available/pod.conf
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo ln -s /etc/nginx/sites-available/sample_project.conf /etc/nginx/sites-enabled/pod.conf
@@ -238,15 +238,15 @@ Relancer nginx :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ sudo /etc/init.d/nginx reload
 ```
-Si les urls ne fonctionnent pas rajouter dans le fichier pod.conf dans location /
+Si les urls ne fonctionnent pas, rajouter dans le fichier pod.conf dans location /
 ```sh
 fastcgi_split_path_info ^()(.*)$;
 ```
 
 ### Fichier static
 
-Par défaut, chaque application posséde ses propres fichiers statiques (images, css, javascript etc.)
-La commande ci-apres permet de les centraliser pour que ces fichiers soient distribuer plus facilement par le fontal web.
+Par défaut, chaque application possède ses propres fichiers statiques (images, css, javascript etc.)
+La commande ci-après permet de les centraliser pour que ces fichiers soient distribués plus facilement par le fontal web.
 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir static
@@ -265,7 +265,7 @@ La commande ci-apres permet de les centraliser pour que ces fichiers soient dist
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
 ```
 
-**Attention, il faudra donc repeter cette commande lors de chaque mise en production.**
+**Attention, il faudra donc répéter cette commande lors de chaque mise en production.**
 ```sh
 workon django_pod
 cd django_projects
