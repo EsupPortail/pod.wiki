@@ -320,48 +320,57 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 **Attention la gestion du thème a changé en V1.2**
 
+
 **V1.2**
+
 1°) Dupliquer le dossier « core/theme/LILLE1 » et son contenu vers un dossier « core/theme/nom_du_theme ».
 
 2°) Dans le fichier « pod_project/settings.py », remplacer « TEMPLATE_THEME = 'LILLE1' » par « TEMPLATE_THEME = 'nom_du_theme' ».
 
-3°) Les images, styles et éléments de template personnalisables de votre instance se trouvent maintenant respectivement dans les sous-dossiers
-	•	« core/theme/nom_du_theme/assets/images »,
-	•	« core/theme/nom_du_theme/assets/css »,
-	•	« core/theme/nom_du_theme/templates ».
+3°) Les images, styles et éléments de template personnalisables de votre instance se trouvent maintenant respectivement dans les sous-dossiers:
+
+- « core/theme/nom_du_theme/assets/images »,
+- « core/theme/nom_du_theme/assets/css »,
+- « core/theme/nom_du_theme/templates ».
 
 4°)  Toujours dans le fichier « pod_project/settings.py »
-	•	« TEMPLATE_CUSTOM » positionné à « None » donnera une mise en page standard, sans « footer » ni « pre-header » ;
-	•	« TEMPLATE_CUSTOM » positionné à une autre valeur permettra d’utiliser ces éléments de…
 
-5°)  Templates personnalisés
-	•	« core/theme/nom_du_theme/templates/footer.html » ajoute un pied de page dans lequel apparaissent les liens définis dans la partie « Core/Pages menu du bas » de l’interface d’administration, ainsi que d’autres liens définis en dur dans le fichier ;
-	•	« core/theme/nom_du_theme/templates/pre-header.html » ajoute un bandeau supplémentaire permettant d’ajouter un menu de navigation vers d’autres sites de l’université ;
-	•	si seul le footer est souhaité, supprimer le contenu de « pre-header ».
+- « TEMPLATE_CUSTOM » positionné à « None » donnera une mise en page standard, sans « footer » ni « pre-header » ;
+- « TEMPLATE_CUSTOM » positionné à une autre valeur permettra d’utiliser ces éléments de…
+
+5°)  Templates personnalisés:
+
+- « core/theme/nom_du_theme/templates/footer.html » ajoute un pied de page dans lequel apparaissent les liens définis dans la partie « Core/Pages menu du bas » de l’interface d’administration, ainsi que d’autres liens définis en dur dans le fichier ;
+- « core/theme/nom_du_theme/templates/pre-header.html » ajoute un bandeau supplémentaire permettant d’ajouter un menu de navigation vers d’autres sites de l’université ;
+- si seul le footer est souhaité, supprimer le contenu de « pre-header ».
 
 6°) Styles
-	•	la feuille de style concernant l’interface utilisateur est « core/theme/nom_du_theme/assets/css/pod.css » ;
-	•	celle concernant l’interface d’administration est « core/theme/nom_du_theme/assets/css/admin.css » ;
-	•	plutôt que d’éditer directement ces feuilles de style, il est recommandé de surcharger les règles concernées en fin de fichier, ce qui en facilitera la mise à jour.
+
+- la feuille de style concernant l’interface utilisateur est « core/theme/nom_du_theme/assets/css/pod.css » ;
+- celle concernant l’interface d’administration est « core/theme/nom_du_theme/assets/css/admin.css » ;
+- plutôt que d’éditer directement ces feuilles de style, il est recommandé de surcharger les règles concernées en fin de fichier, ce qui en facilitera la mise à jour.
 
 7°) Images : voir « Correspondance des images » ci-après.
 
-8°) Dossier « static »
-	•	son emplacement est défini par « STATIC_ROOT » dans le fichier « settings.py » ;
-	•	s’il n’est pas vide, supprimer tout le contenu de ce dossier.
+8°) Dossier « static » :
+
+- son emplacement est défini par « STATIC_ROOT » dans le fichier « settings.py » ;
+- s’il n’est pas vide, supprimer tout le contenu de ce dossier.
 
 9°) Une fois le theme finalisé, lancez la collecte des fichiers statiques depuis l’environnement virtuel.
 
 
 Correspondance des images (dans « pod_project/settings.py ») :
-	•	LOGO_SITE : situé à gauche, au dessus du menu, en face de la sélection des langues et du bouton de connexion ;
-	•	LOGO_COMPACT_SITE : est utilisé dans la barre contenant le menu sur les interfaces mobiles, en remplacement de LOGO_SITE ;
-	•	LOGO_ETB : utilisé dans la version par défaut du template personnalisé « templates/pre-header.html » du thème ;
-	•	LOGO_PLAYER : utilisé dans la barre de commandes du lecteur vidéo ;
-	•	SERV_LOGO : utilisé dans la partie gauche du pied de page « templates/footer.html » du thème.
+
+- LOGO_SITE : situé à gauche, au dessus du menu, en face de la sélection des langues et du bouton de connexion ;
+- LOGO_COMPACT_SITE : est utilisé dans la barre contenant le menu sur les interfaces mobiles, en remplacement de LOGO_SITE ;
+- LOGO_ETB : utilisé dans la version par défaut du template personnalisé « templates/pre-header.html » du thème ;
+- LOGO_PLAYER : utilisé dans la barre de commandes du lecteur vidéo ;
+- SERV_LOGO : utilisé dans la partie gauche du pied de page « templates/footer.html » du thème.
 
 
 **V1.1 and older**
+
 La plateforme est fournie avec un thème par défaut nommé « LILLE1 », si vous souhaitez le personnaliser, il faut le copier ce thème et renseigner le nom du thème dans le settings.py
 
 ```sh
