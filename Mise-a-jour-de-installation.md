@@ -50,10 +50,45 @@ _la première commande permet de se placer dans l'environnement virtuel python
 ```sh
 pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
-(django_pod)pod@podvm:~/django_projects/pod_next$ cd pod_projects
+(django_pod)pod@podvm:~/django_projects/pod_next$ cd pod_projects/pod_project
+```
+
+-> faire une sauvegarde du fichier de configuration principal : 
+```sh
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv settings.py settings.py.bak
+```
+
+-> copier le nouveau fichier de configuration : 
+```sh
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cp settings-sample.py settings.py
+```
+
+-> éditer ce fichier avec vos configurations : (vous utilisez l'editeur que vous voulez !)
+```sh
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ vim settings.py 
+```
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cd ..
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py makemigrations
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py migrate
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py collectstatic
+```
+
+-> supprimer le répertoire static se situant à la racine du projet (normalement dans ce même répertoire) :
+```sh
+ (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ mv static static.bak 
+```
+(j'ai plus le droit de faire des rm suite à de mauvaises manip :-) )
+
+le fichier de traduction fr est maintenant fourni avec le projet, pour faire la mise à jour, vous pouvez maintenant le copier depuis le projet : 
+```sh
+ (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ cp ../traduction/django.po locale/fr/LC_MESSAGES/.
+```
+
+et il faut le compiler pour prendre en charge les nouvelles traductions : 
+```sh
+ (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ django-admin.py compilemessages
 ```
 
 Il convient egalement de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
