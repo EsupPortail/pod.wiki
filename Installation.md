@@ -274,7 +274,7 @@ Pour optimiser la recherche, il faut créer l'index Pod dans elasticsearch et po
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py create_pod_index
 ```
 
-Une commande est fourni dans le cadre ou l'on souhaiterais indexer ou reindexer plusieurs ou toutes les vidéos : 
+Une commande est fournie dans le cadre où l'on souhaiterais indexer ou réindexer une,  plusieurs ou toutes les vidéos.
 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py index_videos < __ALL__ || pod_id, pod_id...>
