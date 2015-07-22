@@ -18,7 +18,7 @@ _En tant que root_
 ```sh
 root@podvm:$ su
 root@podvm:$ aptitude update
-root@podvm:$ aptitude install python-pip python-dev build-essential git libmysqlclient-dev graphviz libgraphviz-dev pkg-config libldap2-dev libsasl2-dev libssl-dev libjpeg-dev
+root@podvm:$ aptitude install python-pip python-dev build-essential git libmysqlclient-dev graphviz libgraphviz-dev pkg-config libldap2-dev libsasl2-dev libssl-dev libjpeg-dev python-imaging libfreetype6-dev
 ```
 Installation complémentaire pour python : 
 - python-chardet : Détecteur universel d'encodage de caractères pour Python2
@@ -265,6 +265,19 @@ Vous pouvez également changer les paths :
 
   logs: /usr/local/var/log
   data: /usr/local/var/data
+```
+
+#### Elasticsearch : Ajout du template Pod
+Pour optimiser la recherche, il faut créer l'index Pod dans elasticsearch et pousser le template fourni : 
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py create_pod_index
+```
+
+Une commande est fourni dans le cadre ou l'on souhaiterais indexer ou reindexer plusieurs ou toutes les vidéos : 
+
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py index_videos < __ALL__ || pod_id, pod_id...>
 ```
 
 ### Optionnel : Memcached
