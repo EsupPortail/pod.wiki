@@ -98,11 +98,14 @@ par exemple pour pip :
 pip install --upgrade pip
 ```
 
-- Pour mettre en place le template Pod dans elasticsearch, il faut utiliser cette commande: 
+Pour mettre en place le template Pod dans elasticsearch, il faut utiliser cette commande: 
+
  ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py create_pod_index
 ```
-- Pour mettre indexer toutes ses vidéos, il faut utiliser cette commande: 
+
+Pour mettre indexer toutes ses vidéos, il faut utiliser cette commande: 
+
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py index_videos __ALL__
 ```
