@@ -46,7 +46,8 @@ pod@podvm:~/django_projects/pod_next$ git pull origin master
 
 3.1 Migration 1.1.X :
 
-_la première commande permet de se placer dans l'environnement virtuel python
+_la première commande permet de se placer dans l'environnement virtuel python. Ensuite, nous vérifions que nous avons bien tous les paquest nécessaire à jours. 
+
 ```sh
 pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next$ pip install -r requirements.txt
@@ -95,6 +96,15 @@ Il convient egalement de faire de temps en temps la mise à jour des autres paqu
 par exemple pour pip : 
  ```sh
 pip install --upgrade pip
+```
+
+- Pour mettre en place le template Pod dans elasticsearch, il faut utiliser cette commande: 
+ ```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py create_pod_index
+```
+- Pour mettre indexer toutes ses vidéos, il faut utiliser cette commande: 
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py index_videos __ALL__
 ```
 
 4 Verification du fonctionnement
