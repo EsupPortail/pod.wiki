@@ -35,6 +35,7 @@ mysql> exit
 ```
 ----
  Après avoir créé une base mysql, dans le settings.py, remplacer la partie database par :
+
 ```Python
 DATABASES = {
     'default': {
@@ -49,11 +50,37 @@ DATABASES = {
     }
 }
 ```
+
+**Voici la configuration pour PostGreSql :**
+
+```Python
+DATABASES = {
+#Configuration MySql
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'pod',
+        'USER': 'pod',
+        'PASSWORD': '********',
+        'HOST': 'bdd.univ.fr',
+        'PORT': '',
+        #'OPTIONS': {'init_command': 'SET storage_engine=INNODB;'}
+    }
+}
+```
+
+Attention, pour PostGreSql, il faudra installer ces paquets supplémentaires :
+
+```sh
+(django_pod)pod@podvm:~# sudo aptitude install libpq-dev
+django_pod)pod@podvm:~# pip install psycopg2
+```
+
+
 On repasse en pod et on crée les tables dans la bases de données :
 ```sh
-(django_pod)moot@semmw149:~/django_projects/pod/pod_project$ python manage.py migrate
-(django_pod)moot@semmw149:~/django_projects/pod/pod_project$ python manage.py loaddata core/fixtures/initial_data.json 
-(django_pod)moot@semmw149:~/django_projects/pod/pod_project$ python manage.py createsuperuser --username root
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py migrate
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py loaddata core/fixtures/initial_data.json 
+(django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py createsuperuser --username root
 ```
 
 ### Serveur Web en Frontal
@@ -136,7 +163,7 @@ _Attention, les données sont à modifier selon votre installation_
 
 <VirtualHost *:80>
 
-        ServerName podmoot.univ.fr
+        ServerName pod.univ.fr
 
         ServerAdmin admin@univ.fr
 
