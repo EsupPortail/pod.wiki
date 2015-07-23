@@ -72,10 +72,10 @@ Attention, pour PostGreSql, il faudra installer ces paquets supplémentaires :
 
 ```sh
 (django_pod)pod@podvm:~# sudo aptitude install libpq-dev
-django_pod)pod@podvm:~# pip install psycopg2
+(django_pod)pod@podvm:~# pip install psycopg2
 ```
 
-
+#### CREATION BDD :
 On repasse en pod et on crée les tables dans la bases de données :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py migrate
