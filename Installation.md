@@ -316,8 +316,7 @@ La commande ci-après va créer un fichier nommé django.po avec toutes les phra
   -rw-r--r-- 1 pod pod 61855 mai   19 16:43 django.po
 ```
 Ce fichier peut être édité directement (avec vim ou poedit).
-Sinon, une version traduite peut être téléchargée directement sur sourcesup dans la partie document. Voici le lien :
-[https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651](https://sourcesup.renater.fr/docman/?group_id=1405&view=listfile&dirid=1651)
+Une version traduite en français et maintenu lors du développement est disponible dans le répertoire traduction à la racine du projet. Il vous suffit de copier ce fichier dans le répertoire pod_project/locale/fr/LC_MESSAGES. Vous également personnaliser les traductions une fois ce fichier copié. 
 
 Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
