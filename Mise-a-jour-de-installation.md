@@ -69,18 +69,14 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ vim settings.py 
 ```
 
+Les commandes suivantes mettent à jour les fichiers de gestion des versions de la base de données et effectue la migration du schéma et des données de la base de données
+
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cd ..
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py makemigrations
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py migrate
-(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py collectstatic
 ```
 
--> supprimer le répertoire static se situant à la racine du projet (normalement dans ce même répertoire) :
-```sh
- (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ mv static static.bak 
-```
-(j'ai plus le droit de faire des rm suite à de mauvaises manip :-) )
 
 le fichier de traduction fr est maintenant fourni avec le projet, pour faire la mise à jour, vous pouvez maintenant le copier depuis le projet : 
 ```sh
@@ -92,7 +88,7 @@ et il faut le compiler pour prendre en charge les nouvelles traductions :
  (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ django-admin.py compilemessages
 ```
 
-Il convient egalement de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
+Il convient également de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
 par exemple pour pip : 
  ```sh
 pip install --upgrade pip
@@ -110,7 +106,7 @@ Pour mettre indexer toutes ses vidéos, il faut utiliser cette commande:
 (django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py index_videos __ALL__
 ```
 
-4 Verification du fonctionnement
+4 Vérification du fonctionnement
 _Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings.py)_
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_project$ python manage.py runserver ADRESSE_IP/NOM_DNS:8080
@@ -131,11 +127,15 @@ Vérifier l'accès à la plateforme en saisissant les paramètres fournis http:/
 
 > Mise à jour de la version de production : reprendre les étapes 2, 3 et 4
 
-
 > Vérifier les modifications spécifiques à la version de Pod si besoin (settings.py, custom, urls-perso.py, etc…)
 
+> supprimer le répertoire static se situant à la racine du projet (normalement dans ce même répertoire) :
+```sh
+ (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ mv static static.bak 
+```
+(j'ai plus le droit de faire des rm suite à de mauvaises manip :-) )
 
-> Lancement du collecstatic
+> Lancement du collecstatic pour recréer ce répertoire et reimporter tous les fichiers static nécessaire
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
 ```
