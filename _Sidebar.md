@@ -1,0 +1,1 @@
+Liste de diffusion du projet : [pod@esup-portail.org](mailto:pod@esup-portail.org)
