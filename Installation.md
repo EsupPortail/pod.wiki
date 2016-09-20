@@ -82,7 +82,7 @@ _Placez vous dans le répertoire django_projects_
 (django_pod)pod@podvm:~$ cd django_projects
 (django_pod)pod@podvm:~/django_projects$
 ```
-_On récupère les sources https://github.com/SemmLille/pod:_
+_On récupère les sources https://github.com/esupportail/pod:_
 Attention, si vous devez utiliser un proxy, vous pouvez le spécifier avec cette commande :
 ```sh
 $> git config --global http.proxy http://PROXY:PORT
@@ -93,7 +93,7 @@ $> git config --global http.proxy http://PROXY:PORT
 (django_pod)pod@podvm:~$ ls -ld /usr/local/django_projects
 drwxr-sr-x 2 pod pod 4096 mars  13 10:02 /usr/local/django_projects
 (django_pod)pod@podvm:~$ cd django_projects
-(django_pod)pod@podvm:~/django_projects$ git clone https://github.com/SemmLille/pod.git
+(django_pod)pod@podvm:~/django_projects$ git clone https://github.com/esupportail/pod.git
 
 Cloning into 'pod'...
 remote: Counting objects: 350, done.
