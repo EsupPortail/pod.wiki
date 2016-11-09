@@ -1,5 +1,29 @@
 ### Avant de commencer le développement
-Il est nécessaire d'avoir terminé l'installation de Pod ([Installation](https://github.com/EsupPortail/pod/wiki/Installation)).
+Il est nécessaire d'avoir terminé l'installation de Pod ([Installation](https://github.com/EsupPortail/pod/wiki/Installation)) pour mieux comprendre par la suite.
+
+Ensuite procéder comme suit :
+* A partir du depot Pod procéder à un fork sur github.
+* Créer un répertoire qui contiendra votre travail. Par exemple /usr/local/django_projects pour reprendre ce qui a été dit dans l'installation et faites un clone de votre projet qui vient d'être fork.
+* Faites un remote pour synchroniser votre fork avec le dépot original.
+```sh
+$ git remote add upstream https://github.com/EsupPortail/pod/
+```
+* Vérifier avec un git remote -v. Vous devriez normalement voir les liens de votre fork et du dépot d'origine (upstream).
+* Pour maintenir synchroniser votre dépot avec le dépot d'origine :
+```sh
+$ git fetch upstream
+remote: Counting objects: 75, done.
+remote: Compressing objects: 100% (53/53), done.
+remote: Total 62 (delta 27), reused 44 (delta 9)
+Unpacking objects: 100% (62/62), done.
+From https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY
+ * [new branch]      master     -> upstream/master
+$ git checkout dev
+$ git merge upstream/dev
+```
+Par exemple pour tenir à jour votre branche dev avec celle du dépot d'origine.
+
+Désormais le reste de la documentation part du principe que vous travaillez sur le dépot forké.
 
 ### Le modèle de développement
 
@@ -25,7 +49,7 @@ Un hotfix correspond à la correction d'une fonctionnalité qui ne fonctionne pa
 ### Basculement vers la branche dev
 (_Dans le cas d'un ajout de fonctionnalité, sinon sauter cette étape_)
 
-Auparavant, durant l'installation, vous avez normalement créer un répertoire /usr/local/django_projects et cloner le projet pod à l'intérieur.
+Auparavant vous avez normalement créé un répertoire /usr/local/django_projects et cloné votre fork du dépot pod.
 De plus vous êtes dans votre environnement virtuel.
 
 Il est nécessaire de basculer vers la branche dev \:
@@ -53,7 +77,8 @@ Quand vous le jugez nécessaire vous devez pousser votre travail vers origin \:
 (django_pod) pod@podvm:~/django_projects/pod$ git push origin pseudogit/feature-nouveau_truc_bien
 ```
 (**Jamais de "git push origin master" !**)
-<br>Dans le cas où vous auriez terminé la nouvelle fonctionnalité il faudra procéder à un pull request sur la branche "dev" à partir de github pour intégrer votre travail dans le processus de développement.
+<br>Dans le cas où vous auriez terminé la nouvelle fonctionnalité il faudra procéder à un pull request sur la branche "dev" du dépot d'origine à partir de github pour intégrer votre travail dans le processus de développement.
+<br>Si il s'agit d'un hotfix/bugfix il faudra procéder à un pull request sur la branche "master" du dépot d'origine. 
 
 ### Conclure votre travail
 
@@ -67,6 +92,7 @@ Après c'est à vous de voir si vous voulez garder votre ancienne branche de tra
 ```sh
 (django_pod) pod@podvm:~/django_projects/pod$ git branch -d pseudogit/feature-nouveau_truc_bien
 ```
+
 
 ### Le format du code Python
 
