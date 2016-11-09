@@ -17,6 +17,9 @@ _loginGIT_/bugfix-_intitulé_du_bugfix_
 <br>**Par exemple \:**
 <br>toto/bugfix-video_template
 
+Un hotfix correspond à la correction d'une fonctionnalité qui ne fonctionne pas du tout.
+<br> Un bugfix correspond à la correction d'une fonctionnalité qui marche mais pas comme désiré.
+
 <img src="http://nvie.com/img/git-model@2x.png" alt="Successful Git branching model" width="575">
 
 ### Basculement vers la branche dev
@@ -65,3 +68,7 @@ Après c'est à vous de voir si vous voulez garder votre ancienne branche de tra
 (django_pod) pod@podvm:~/django_projects/pod$ git branch -d pseudogit/feature-nouveau_truc_bien
 ```
 
+### Le format du code Python
+
+Le projet Pod suit la convention "PEP8" ([PEP8](https://www.python.org/dev/peps/pep-0008/)). Il est nécessaire de formater le code python selon ce modèle. 
+<br> _Des logiciels d'édition de code comme par exemple Sublime Text disposent de plugins d'auto-format pour le PEP8 ([Plugin pour SublimeText](https://packagecontrol.io/packages/Python%20PEP8%20Autoformat))_
