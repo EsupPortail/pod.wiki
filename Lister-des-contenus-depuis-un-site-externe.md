@@ -66,11 +66,11 @@ Il est possible d'afficher une liste de contenus publiés sur Pod depuis une pag
 
 Le principe consiste à appeler (attribut « src ») une URL existante de Pod, parmi celles listant les vidéos par chaînes / thèmes / utilisateurs / types / disciplines / mots-clés (accessibles depuis le menu et la colonne de droite de la page d'accueil de Pod), puis à lui ajouter le paramètre « is_sample » en donnant une valeur à ce dernier.
 
-L'appel de fichier JS avant l'iframe charge de quoi permettre d'agir sur ce dernier, pour le redimensionner (en hauteur) selon son contenu et changer sa couleur de fond (entre autres, voir [iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/)), à l'aide du javascript qui le suit.
+L'appel de fichier JS avant l'iframe charge de quoi permettre de le redimensionner (en hauteur) selon son contenu et changer sa couleur de fond (entre autres possibilités, voir [iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/)), à l'aide du javascript qui le suit.
 
 Vous pouvez télécharger [le fichier HTML complet de l'exemple ci-dessus](http://unspod.unice.fr/static/iframed_lists_samples/iframed_list-sample.html.zip).
 
-Voici quelques possibilités de mise en œuvre :
+Voici quelques exemples de mise en œuvre :
 * [pour un type](http://unspod.unice.fr/static/iframed_lists_samples/type.html),
 * [pour une discipline](http://unspod.unice.fr/static/iframed_lists_samples/channel.html),
 * [pour une chaîne](http://unspod.unice.fr/static/iframed_lists_samples/channel.html).
