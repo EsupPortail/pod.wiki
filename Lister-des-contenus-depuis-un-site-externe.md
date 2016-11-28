@@ -64,7 +64,7 @@ Il est possible d'afficher une liste de contenus publiés sur Pod depuis une pag
 </html>
 `
 
-Le principe consiste à appeler (attribut « src ») une URL existante de Pod, parmi celles listant les vidéos par chaînes / thèmes / utilisateurs / types / disciplines / mots-clés (accessibles depuis le menu et la colonne de droite de la page d'accueil de Pod), puis à lui ajouter le paramètre « is_sample » en donnant une valeur à ce dernier.
+Le principe consiste à appeler (attribut « src ») une URL existante de Pod, parmi celles listant les vidéos par chaînes / thèmes / utilisateurs / types / disciplines / mots-clés (accessibles depuis le menu et la colonne de droite de la page d'accueil de Pod), puis à lui ajouter le paramètre « is_iframe » en donnant une valeur à ce dernier.
 
 L'appel de fichier JS avant l'iframe charge de quoi permettre de le redimensionner (en hauteur) selon son contenu et changer sa couleur de fond (entre autres possibilités, voir [iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/)), à l'aide du javascript qui le suit.
 
