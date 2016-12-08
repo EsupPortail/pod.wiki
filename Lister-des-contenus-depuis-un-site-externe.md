@@ -4,10 +4,20 @@ Il est possible d'afficher une liste de contenus publiés sur une instance de Po
 * une librairie JS ([iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/)) facilitant les manipulations sur cette balise,
 * un peu de Javascript pour instancier et paramétrer le contenu de ladite librairie.
 
-L'utilisation de JavaScript n'est pas obligatoire (voir [dernier paragraphe](#versionSimple)).
+L'utilisation de JavaScript n'est pas obligatoire (voir [dernier paragraphe](#versionBasique)).
+
+##Exemples
+Voici quelques exemples de mise en œuvre, d'après les contenus d'UNS.Pod, listant des contenus correspondant à :
+
+* [une chaîne](http://unspod.unice.fr/static/iframed_lists_samples/channel.html),
+* [une discipline](http://unspod.unice.fr/static/iframed_lists_samples/discipline.html),
+* [un type](http://unspod.unice.fr/static/iframed_lists_samples/type.html).
+
+##Source
+Vous pouvez télécharger [une archive zip contenant un fichier HTML](http://unspod.unice.fr/static/iframed_lists_samples/iframed_list-sample.html.zip) ayant servi de point de départ aux exemples ci-dessus.
 
 ##Marquage type
-Voici un exemple de marquage listant les contenus de l'utilisateur « username » depuis l'instance de Pod « pod.univ.fr » :
+Ci-après un exemple de marquage listant les contenus de l'utilisateur « username » depuis l'instance de Pod « pod.univ.fr » :
 
 ```HTML
 <script type="text/javascript"
@@ -73,14 +83,14 @@ window.onload = function( ) {
 
 (ou pas) selon votre contexte (chargement du code Javascript dans `<head></head>`, juste avant `</body>`, utilisation d'un CMS, etc.).
 
->**Important :** le paramètre `checkOrigin:` peut contenir :
+>**Important :** le paramètre `checkOrigin` peut contenir :
 
 >* le nom de domaine de votre instance de Pod (si votre page est sur un domaine différent),
 >* `true` (valeur par défaut, reprenant le domaine figurant dans l'attribut `src`de l'`<iframe>`),
 >* `false` (pas de contrôle de provenance du contenu de l'`<iframe>`).
 
 ##Modifier l'aspect
-Il est possible d'agir sur le fond de l'`<iframe>` en décommentant et éditant le paramètre `bodyBackground:`. De même, les informations de style contenues dans l'attribut `style` de l'`<iframe>` peuvent être fournies séparément :
+Il est possible d'agir sur le fond de l'`<iframe>` en décommentant et éditant le paramètre `bodyBackground`. De même, les informations de style contenues dans l'attribut `style` de l'`<iframe>` peuvent être fournies séparément :
 
 ```CSS
 #pod_frame {
@@ -93,18 +103,8 @@ Il est possible d'agir sur le fond de l'`<iframe>` en décommentant et éditant 
 
 et éditées si nécessaire.
 
-##Exemples
-Voici quelques exemples de mise en œuvre, d'après les contenus d'UNS.Pod, listant des contenus correspondant à :
-
-* [une chaîne](http://unspod.unice.fr/static/iframed_lists_samples/channel.html),
-* [une discipline](http://unspod.unice.fr/static/iframed_lists_samples/discipline.html),
-* [un type](http://unspod.unice.fr/static/iframed_lists_samples/type.html).
-
-##Source
-Vous pouvez télécharger [une archive zip contenant un fichier HTML](http://unspod.unice.fr/static/iframed_lists_samples/iframed_list-sample.html.zip) reprenant l'exemple ci-dessus.
-
-##Version simple (HTML seul) <a name="versionSimple"></a>
-Si, peu importe la raison (CMS utilisant un éditeur filtrant le marquage notamment), l'utilisation de JavaScript n'est pas envisageable dans votre contexte, vous pouvez toujours utiliser le marquage de l'`<iframe>` seul.
+##Version basique (HTML seul) <a name="versionBasique"></a>
+Si, peu importe la raison (CMS filtrant le marquage transmis par son éditeur en ligne notamment), l'utilisation de JavaScript n'est pas envisageable dans votre contexte, vous pouvez toujours utiliser le marquage de l'`<iframe>` seul.
 
 ```HTML
 <iframe src="http://pod.univ.fr/videos/?owner=username&is_iframe=1"
