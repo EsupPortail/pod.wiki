@@ -1,7 +1,7 @@
 Il est possible d'afficher une liste de contenus publiés sur une instance de Pod (par chaîne / theme / utilisateur / type / discipline ou mot-clé) depuis une page servie depuis un autre site en utilisant :
 
 * la balise HTML `<iframe>`,
-* une librairie JS ([iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/)) facilitant les manipulations sur cette balise,
+* une librairie JS ([iFrame Resizer](http://davidjbradshaw.github.io/iframe-resizer/), fournie par votre instance de Pod) facilitant les manipulations sur cette balise,
 * un peu de Javascript pour instancier et paramétrer le contenu de ladite librairie.
 
 L'utilisation de JavaScript n'est pas obligatoire (voir [dernier paragraphe](#versionBasique)).
@@ -9,9 +9,9 @@ L'utilisation de JavaScript n'est pas obligatoire (voir [dernier paragraphe](#ve
 ##Exemples
 Voici quelques exemples de mise en œuvre, d'après les contenus d'UNS.Pod, listant des contenus correspondant à :
 
-* [une chaîne](http://unspod.unice.fr/static/iframed_lists_samples/channel.html),
-* [une discipline](http://unspod.unice.fr/static/iframed_lists_samples/discipline.html),
-* [un type](http://unspod.unice.fr/static/iframed_lists_samples/type.html).
+* [une chaîne](http://unspod.unice.fr/doc/iframed_lists_samples/channel.html),
+* [une discipline](http://unspod.unice.fr/doc/iframed_lists_samples/discipline.html),
+* [un type](http://unspod.unice.fr/doc/iframed_lists_samples/type.html).
 
 ##Marquage type
 Ci-après un exemple de marquage listant les contenus de l'utilisateur « username » depuis l'instance de Pod « pod.univ.fr » :
@@ -118,4 +118,4 @@ Dans ce cas il faudra lui déclarer spécifiquement une hauteur, qui sera fixe (
 >**Note :** cette hauteur devra être exprimée en pixels si vos pages déclarent utiliser HTML5, les valeurs de hauteur d'`<iframe>` en pourcentage n'étant prises en compte qu'en HTML4.
 
 ##Source
-Vous pouvez télécharger [une archive zip contenant un fichier HTML](http://unspod.unice.fr/static/iframed_lists_samples/iframed_list-sample.html.zip) ayant servi de point de départ aux exemples ci-dessus.
+Vous pouvez télécharger [une archive zip contenant un fichier HTML](http://unspod.unice.fr/doc/iframed_lists_samples/iframed_list-sample.html.zip) ayant servi de point de départ aux exemples ci-dessus.
