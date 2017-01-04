@@ -117,13 +117,18 @@ _il faut faire une copie des fichiers de configuration._
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l
-  total 32
-  -rwxr-xr-x 1 pod pod 1990 avril 25 17:24 ckeditor.py
-  -rwxr-xr-x 1 pod pod    0 avril 25 17:24 __init__.py
-  -rwxr-xr-x 1 pod pod 4945 avril 25 17:24 ISOLanguageCodes.py
-  -rwxr-xr-x 1 pod pod 8173 avril 25 17:24 settings-sample.py
-  -rwxr-xr-x 1 pod pod 4612 avril 25 17:24 urls.py
-  -rwxr-xr-x 1 pod pod  899 avril 25 17:24 wsgi-sample.py
+total 60
+-rwxr-xr-x 1 pod pod  2251 janv.  4 14:38 ckeditor.py
+-rw-r--r-- 1 pod pod   289 nov.   8 16:20 cursusCodes.py
+-rwxr-xr-x 1 pod pod     0 nov.   8 16:20 __init__.py
+-rwxr-xr-x 1 pod pod  4465 nov.   8 16:20 ISOLanguageCodes.py
+-rw-r--r-- 1 pod pod  3530 nov.   8 16:20 rest_curl_sample.txt
+-rw-r--r-- 1 pod pod  3530 nov.   9 10:19 rest_curl.txt
+-rw-r--r-- 1 pod pod   916 janv.  4 14:38 rest_router.py
+-rw-r--r-- 1 pod pod 10182 nov.  10 13:35 settings_local-sample.py
+-rwxr-xr-x 1 pod pod  6528 janv.  4 14:38 settings-sample.py
+-rwxr-xr-x 1 pod pod  5532 janv.  4 14:38 urls-sample.py
+-rw-r--r-- 1 pod pod   397 janv.  4 14:38 wsgi-sample.py
 ```
 
 _On commence par le fichier **wsgi-sample.py**_
@@ -133,16 +138,28 @@ _On commence par le fichier **wsgi-sample.py**_
 
 _Il n'y a plus rien à changer dans ce fichier_
 
-_Ensuite, on fait de même pour le fichier de configuration principal : settings_
+_Ensuite, on fait de même pour les fichiers de configuration principaux : **settings-sample.py** et **settings_local-sample.py**_
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings-sample.py settings.py
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings_local-sample.py settings_local.py
 ```
-Dans ce fichier, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode développement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
+Dans le fichier settings_local, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode développement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
 De même pour la base de données, il faut utiliser sqlite pour les tests et mysql pour la production.
 Allowed hosts doit contenir la ou les adresses de connexion à la plateforme.
 media_root est le chemin pour accéder aux fichiers media. C'est dans ce répertore que vont être stockés les vidéos et leur encodage.
 Il faut ensuite configurer le mail, le cas et éventuellement le ldap.
+Si vous n'utilisez pas les fonctions de Streaming, live diffusion vous devez faire attention à laisser vide les champs fms_live_url et fms_root_url. 
+En début de fichier le champ secret_key doit être renseigné. Vous pouvez trouver des générateurs de clé django sur internet.
 Pour finir, il faut personnaliser les variables de template et d'établissement.
+
+_Il reste ensuite le fichier **urls-sample.py**_
+```sh
+(django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp urls-sample.py urls.py
+```
+
+_Enfin il est nécessaire de créer un dossier "media" à la racine du projet dans pod_project._
+
+_C'est terminé pour les paramètrages._
 
 ### Base de données
 
@@ -237,12 +254,12 @@ Il faut modifier le fichier settings.py pour indiquer les chemins ffmpeg et ffpr
 
 _Moteur de recherche_
 
-Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supérieur, vous pouvez l'installer.
+Nécessite java pour etre lancé. Si votre machine n'a pas de version 8 ou supérieur, vous pouvez l'installer.
 ```sh
-root:~# aptitude install openjdk-7-jre-headless
+root:~# aptitude install oracle-java8-installer
 ```
 Il faut se rendre sur cette page et suivre les instructions pour son installation :
-[Elasticsearch setup repository](http://www.elastic.co/guide/en/elasticsearch/reference/current/setup-repositories.html)
+[Elasticsearch setup guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html)
 
 Il faut ensuite modifier le fichier de configuration d'elasticsearch pour le paramétrer.
 Exemple de paramètres :
@@ -337,7 +354,7 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 1°) Dupliquer le dossier « core/theme/LILLE1 » et son contenu vers un dossier « core/theme/nom_du_theme ».
 
-2°) Dans le fichier « pod_project/settings.py », remplacer « TEMPLATE_THEME = 'LILLE1' » par « TEMPLATE_THEME = 'nom_du_theme' ».
+2°) Dans le fichier « pod_project/settings-local.py », remplacer « TEMPLATE_THEME = 'DEFAULT' » par « TEMPLATE_THEME = 'nom_du_theme' ».
 
 3°) Les images, styles et éléments de template personnalisables de votre instance se trouvent maintenant respectivement dans les sous-dossiers:
 
@@ -345,10 +362,10 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 - « core/theme/nom_du_theme/assets/css »,
 - « core/theme/nom_du_theme/templates ».
 
-4°)  Toujours dans le fichier « pod_project/settings.py »
+4°)  Toujours dans le fichier « pod_project/settings-local.py »
 
-- « TEMPLATE_CUSTOM » positionné à « None » donnera une mise en page standard, sans « footer » ni « pre-header » ;
-- « TEMPLATE_CUSTOM » positionné à une autre valeur permettra d’utiliser ces éléments de…
+- « TEMPLATE_USE_PRE_HEADER » et « TEMPLATE_USE_FOOTER » positionné à « False » donnera une mise en page standard, sans « footer » ni « pre-header » ;
+- « TEMPLATE_USE_PRE_HEADER » et « TEMPLATE_USE_FOOTER » positionné à une autre valeur permettra d’utiliser ces éléments de mise en page.
 
 5°)  Templates personnalisés:
 
@@ -366,7 +383,7 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
 8°) Dossier « static » :
 
-- son emplacement est défini par « STATIC_ROOT » dans le fichier « settings.py » ;
+- son emplacement est défini par « STATIC_ROOT » dans le fichier « settings-local.py » ;
 - s’il n’est pas vide, supprimer tout le contenu de ce dossier.
 
 9°) Une fois le theme finalisé, lancez la collecte des fichiers statiques depuis l’environnement virtuel.
