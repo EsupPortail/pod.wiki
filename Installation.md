@@ -254,12 +254,12 @@ Il faut modifier le fichier settings.py pour indiquer les chemins ffmpeg et ffpr
 
 _Moteur de recherche_
 
-Nécessite java pour etre lancé. Si votre machine n'a pas de version 8 ou supérieur, vous pouvez l'installer.
+Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supérieur, vous pouvez l'installer.
 ```sh
 root:~# aptitude install oracle-java8-installer
 ```
 Il faut se rendre sur cette page et suivre les instructions pour son installation :
-[Elasticsearch setup guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html)
+[Elasticsearch setup guide](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/_installation.html)
 
 Il faut ensuite modifier le fichier de configuration d'elasticsearch pour le paramétrer.
 Exemple de paramètres :
