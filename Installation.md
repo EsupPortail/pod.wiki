@@ -258,14 +258,13 @@ Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supé
 ```sh
 root:~# aptitude install oracle-java8-installer
 ```
-Il faut se rendre sur cette page et suivre les instructions pour son installation :
+Aujourd'hui Elasticsearch en est à sa version 5, cependant Pod utilise la version 2.4.x. Pour installer cette version il faut se rendre sur cette page et suivre les instructions :
 [Elasticsearch setup guide](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/_installation.html)
+Il est susceptible d'avoir des problèmes de compatibilité si vous utilisez une autre version du moteur.
 
 Il faut ensuite modifier le fichier de configuration d'elasticsearch pour le paramétrer.
 Exemple de paramètres :
 ```
-
-
 # Name your cluster here to whatever.
 # Machine is called "Pod", so...
 cluster.name: pod
