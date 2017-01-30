@@ -1,3 +1,13 @@
+## Pour connaitre votre version installée
+pour connaitre la version installée, il faut lancer cette commande en premier qui permet de récupérer tous les tags existant sur le dépôt:
+```sh
+$> git remote update 
+```
+Puis pour afficher la version actuellement téléchargée
+```sh
+$> git describe --abbrev=0 --tags 
+```
+
 ## Mise à jour
 _Vous trouverez ci-après différentes étapes pour mettre à jour votre installation de Pod._
 **Attention, effectuez bien toutes les sauvegardes notamment de base de données.**
