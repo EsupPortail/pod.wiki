@@ -14,3 +14,4 @@
 ---------------------------------
 ### Divers
 > - [Lister des contenus depuis un site externe](https://github.com/EsupPortail/pod/wiki/Lister-des-contenus-depuis-un-site-externe)
+> - [Vidéo Interactive](https://github.com/EsupPortail/pod/wiki/Vid%C3%A9o-Interactive)
