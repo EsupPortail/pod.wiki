@@ -50,12 +50,12 @@ Un hotfix correspond à la correction d'une fonctionnalité qui ne fonctionne pa
 (_Dans le cas d'un ajout de fonctionnalité, sinon sauter cette étape_)
 
 Auparavant vous avez normalement créé un répertoire /usr/local/django_projects et cloné votre fork du dépot pod.
-De plus vous êtes dans votre environnement virtuel.
+De plus vous êtes dans votre environnement virtuel. Et je continue avec "upstream" comme nom de mon remote. 
 
-Il est nécessaire de basculer vers la branche dev \:
+Il est nécessaire de basculer vers la branche dev de pod \:
 ```sh
 (django_pod) pod@podvm:~$ cd django_projects/pod/
-(django_pod) pod@podvm:-/django_projects/pod$ git checkout --track origin/dev
+(django_pod) pod@podvm:-/django_projects/pod$ git checkout --track upstream/dev
 ```
 
 ### Branche de travail
@@ -74,9 +74,9 @@ Cette commande peut aussi se faire grâce à \:
 
 Quand vous le jugez nécessaire vous devez pousser votre travail vers origin \:
 ```sh
-(django_pod) pod@podvm:~/django_projects/pod$ git push origin pseudogit/feature-nouveau_truc_bien
+(django_pod) pod@podvm:~/django_projects/pod$ git push upstream pseudogit/feature-nouveau_truc_bien
 ```
-(**Jamais de "git push origin master" !**)
+(**Jamais de "git push upstream master" !**)
 <br>Dans le cas où vous auriez terminé la nouvelle fonctionnalité il faudra procéder à un pull request sur la branche "dev" du dépot d'origine à partir de github pour intégrer votre travail dans le processus de développement.
 <br>Si il s'agit d'un hotfix/bugfix il faudra procéder à un pull request sur la branche "master" du dépot d'origine. 
 
