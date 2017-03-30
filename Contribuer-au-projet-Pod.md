@@ -97,12 +97,12 @@ Après c'est à vous de voir si vous voulez garder votre ancienne branche de tra
 
 Quand vous estimez que votre nouvelle fonctionnalité ou votre correctif est terminé vous pouvez procéder à un Pull Request, c'est à dire une demande de fusion entre votre branche et celle de pod (soit dev ou master selon ce que vous apportez). Les étapes pour y arriver sont les suivantes :
 1. Se rendre à "_Pull requests_"
-2. Cliquez sur "_New pull request_", cela permet de proposer des merges entre les branches du dépot. Mais, dans notre cas on veut proposez des merges venant de notre dépot. Pour cela cliquez sur le lien "compare accross forks".
+2. Cliquez sur "_New pull request_", cela permet de proposer des merges entre les branches du dépot. Mais, dans notre cas on veut proposez des merges venant de notre dépot. Pour cela cliquez sur le lien "_compare accross forks_".
 3. Quatre champs sont à renseigner :
-   * base fork : votre dépot de pod (celui forké)
-   * base : la branche que vous voulez fusionner (pseudogit/feature-nouveau_truc_bien par exemple)
-   * head fork : le dépot d'origine (EsupPortail/pod)
-   * compare : où vous voulez fusionner (dev si c'est une feature, master si c'est un hotfix/bugfix)
+   * **base fork** : votre dépot de pod (celui forké)
+   * **base** : la branche que vous voulez fusionner (pseudogit/feature-nouveau_truc_bien par exemple)
+   * **head fork** : le dépot d'origine (EsupPortail/pod)
+   * **compare** : où vous voulez fusionner (dev si c'est une feature, master si c'est un hotfix/bugfix)
 4. Terminer en cliquant sur "Create pull request"
 
 Cela va faire une demande de fusion qui sera traité par les responsables du dépot. N'hésitez pas à commenter vos Pull Requests pour décrire les ajouts et/ou modifications effectués et leurs objectifs !
