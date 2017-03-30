@@ -2,13 +2,13 @@
 Il est nécessaire d'avoir terminé l'installation de Pod ([Installation](https://github.com/EsupPortail/pod/wiki/Installation)) pour mieux comprendre par la suite.
 
 Ensuite procéder comme suit :
-* A partir du depot Pod procéder à un fork sur github.
+* A partir du depot Pod procéder à un fork sur github (Cliquez sur le bouton 'Fork' sur le coté en haut à droite de la page du dépot Pod).
 * Créer un répertoire qui contiendra votre travail. Par exemple /usr/local/django_projects pour reprendre ce qui a été dit dans l'installation et faites un clone de votre projet qui vient d'être fork.
 * Faites un remote pour synchroniser votre fork avec le dépot original.
 ```sh
 $ git remote add upstream https://github.com/EsupPortail/pod/
 ```
-* Vérifier avec un git remote -v. Vous devriez normalement voir les liens de votre fork et du dépot d'origine (upstream).
+* Vérifier avec un git remote -v. Vous devriez normalement voir les liens de votre fork (origin) et du dépot d'origine (upstream).
 * Pour maintenir synchroniser votre dépot avec le dépot d'origine :
 ```sh
 $ git fetch upstream
@@ -72,12 +72,12 @@ Cette commande peut aussi se faire grâce à \:
 
 ### Pousser votre travail
 
-Quand vous le jugez nécessaire vous devez pousser votre travail vers origin \:
+Quand vous le jugez nécessaire vous devez pousser votre travail vers votre dépot \:
 ```sh
-(django_pod) pod@podvm:~/django_projects/pod$ git push upstream pseudogit/feature-nouveau_truc_bien
+(django_pod) pod@podvm:~/django_projects/pod$ git push origin pseudogit/feature-nouveau_truc_bien
 ```
-(**Jamais de "git push upstream master" !**)
-<br>Dans le cas où vous auriez terminé la nouvelle fonctionnalité il faudra procéder à un pull request sur la branche "dev" du dépot d'origine à partir de github pour intégrer votre travail dans le processus de développement.
+(**Jamais de "git push origin master" !**)
+<br>Dans le cas où vous auriez terminé la nouvelle fonctionnalité il faudra procéder à un pull request sur la branche "dev" du dépot d'origine à partir de github pour intégrer votre travail dans le processus de développement. Voir plus bas pour cette procédure.
 <br>Si il s'agit d'un hotfix/bugfix il faudra procéder à un pull request sur la branche "master" du dépot d'origine. 
 
 ### Conclure votre travail
@@ -93,6 +93,19 @@ Après c'est à vous de voir si vous voulez garder votre ancienne branche de tra
 (django_pod) pod@podvm:~/django_projects/pod$ git branch -d pseudogit/feature-nouveau_truc_bien
 ```
 
+### Pull Request
+
+Quand vous estimez que votre nouvelle fonctionnalité ou votre correctif est terminé vous pouvez procéder à un Pull Request, c'est à dire une demande de fusion entre votre branche et celle de pod (soit dev ou master selon ce que vous apportez). Les étapes pour y arriver sont les suivantes :
+1. Se rendre à "_Pull requests_"
+2. Cliquez sur "_New pull request_", cela permet de proposer des merges entre les branches du dépot. Mais, dans notre cas on veut proposez des merges venant de notre dépot. Pour cela cliquez sur le lien "compare accross forks".
+3. Quatre champs sont à renseigner :
+   * base fork : votre dépot de pod (celui forké)
+   * base : la branche que vous voulez fusionner (pseudogit/feature-nouveau_truc_bien par exemple)
+   * head fork : le dépot d'origine (EsupPortail/pod)
+   * compare : où vous voulez fusionner (dev si c'est une feature, master si c'est un hotfix/bugfix)
+4. Terminer en cliquant sur "Create pull request"
+
+Cela va faire une demande de fusion qui sera traité par les responsables du dépot. N'hésitez pas à commenter vos Pull Requests pour décrire les ajouts et/ou modifications effectués et leurs objectifs !
 
 ### Le format du code Python
 
