@@ -4,8 +4,10 @@
 ---------------------------------
 ### Déploiement et mise à jour
 > - [Installation](Installation "installation")
+> - [Installation (CentOS 7)](https://github.com/EsupPortail/pod/wiki/Installation-(CentOS-7))
 > - [Mise en production](Mise-en-Production "Mise en production")
 > - [Mise à jour](Mise-a-jour-de-installation "Mise à jour")
+> - [Mise à jour (CentOS 7)](https://github.com/EsupPortail/pod/wiki/Mise-%C3%A0-jour-(CentOS-7))
 
 ---------------------------------
 ### Contribuer
