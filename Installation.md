@@ -300,7 +300,56 @@ Une commande est fournie dans le cadre où l'on souhaiterais indexer ou réindex
 ```sh
 root@podvm:~# aptitude install memcached
 ```
+### Optionnel : Mise en place d'un serveur FTP
+_Commencez par installer le package pour le serveur FTP_
+```sh
+sudo apt-get install vsftpd
+```
 
+_Il est nécessaire parfois d'ajouter un utilisateur ftp manuellement_
+```sh
+sudo useradd --system ftp
+```
+
+* INSTALLDIR correspond au futur répertoire d'installation.
+* NOMFTPUSER correspond à l'utilisateur FTP.
+* PASSFTPUSER correspond au mot de passe de l'utilisateur FTP.
+
+_En sachant cela, procéder comme suit en ligne de commande:_
+```sh
+INSTALLDIR=/data
+NOMFTPUSER="ftpuser"
+PASSFTPUSER="a_changer"
+mkdir $INSTALLDIR/audiovideocours
+useradd -m -d $INSTALLDIR/audiovideocours/ftp $NOMFTPUSER
+echo "$NOMFTPUSER:$PASSFTPUSER"|chpasswd
+mkdir -p $INSTALLDIR/audiovideocours/ftp/canceled $INSTALLDIR/audiovideocours/ftp/client_update $INSTALLDIR/audiovideocours/ftp/live $INSTALLDIR/audiovideocours/ftp/releases
+mkdir -p $INSTALLDIR/audiovideocours/cours
+aptitude install vsftpd
+sed -i 's/anonymous_enable=YES/anonymous_enable=NO/' /etc/vsftpd.conf
+sed -i 's/#local_enable=YES/local_enable=YES/' /etc/vsftpd.conf
+sed -i 's/#write_enable=YES/write_enable=YES/' /etc/vsftpd.conf
+sed -i 's/#local_umask=022/local_umask=022/' /etc/vsftpd.conf
+sed -i 's/#chroot_local_user=YES/chroot_local_user=YES/' /etc/vsftpd.conf
+sed -i 's/\/audiovideocours\/ftp/\/audiovideocours\/\.\/ftp/' /etc/passwd
+echo "local_root=$INSTALLDIR/audiovideocours/ftp" >> /etc/vsftpd.conf
+echo "passwd_chroot_enable=yes" >> /etc/vsftpd.conf
+echo "pasv_enable=YES" >> /etc/vsftpd.conf
+echo "pasv_min_port=5000" >> /etc/vsftpd.conf
+echo "pasv_max_port=5100" >> /etc/vsftpd.conf
+chmod go-w $INSTALLDIR/audiovideocours/ftp
+chown -R $NOMFTPUSER:$NOMFTPUSER $INSTALLDIR/audiovideocours/ftp/*
+/etc/init.d/vsftpd restart
+```
+_Ensuite il sera nécessaire de configurer l'enregistreur. A partir d'ici il n'existe pas de généralisation de configuration, tout dépends de ce que vous disposez. A titre d'exemple voici une configuration de l'enregistreur de l'université de Strasbourg :_
+```
+ftpUrl="pod.univ-lille1.fr"
+#"FTP URL server for online publication"
+urlserver= "http://pod.univ-lille1.fr/mediacourses_add/"
+#"Default URL of the audiovideocours server containing the submit form"
+#######################################################
+urlLiveState="http://pod.univ-lille1.fr/liveState"
+```
 ### Traduction
 
 _la plateforme est par défaut seulement en anglais mais il est possible de la traduire en français_
