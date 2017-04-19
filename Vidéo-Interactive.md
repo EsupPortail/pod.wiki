@@ -14,15 +14,8 @@ Placez vous dans le répertoire racine de votre projet Pod (là où se situe le 
 La commande ci-dessus est dans le cas où votre archive H5PP est dans le même dossier d'où vous lancez la commande. Sinon il faudra tapez le chemin jusqu'à l'archive.
 
 #### Fichier de configuration
-H5PP est installé dans votre environnement virtuel python et est prêt à l'utilisation. Désormais il est nécessaire de l'installer proprement dit dans Pod. Pour cela, rendez vous dans le dossier '_pod_project_' où se situe les fichiers _settings.py_ et _settings_local.py_.
+H5PP est installé dans votre environnement virtuel python et est prêt à l'utilisation. Désormais il est nécessaire de le configurer dans Pod. Pour cela, rendez vous dans le dossier '_pod_project_' où se situe le fichier _settings_local.py_.
 
-Dans settings.py trouvez la ligne INSTALLED_APS et rajoutez y la ligne :
-```
-INSTALLED_APPS = [
-...
-'h5pp',
-]
-```
 Dans settings_local.py placez en fin de fichier les variables suivantes (_si vous réutilisez settings_local-sample.py elles devraient déjà s'y trouver_) :
 ```
 H5P_ENABLED = False
@@ -32,20 +25,14 @@ H5P_PATH = os.path.join(BASE_DIR, 'h5pp/static/h5p')
 H5P_URL = '/h5p/'
 H5P_SAVE = 30
 H5P_EXPORT = '/exports/'
-H5P_LANGUAGE = 'en'
+H5P_LANGUAGE = 'fr'
 BASE_URL = 'http://localhost:8000'
 ```
 * Pour activer le module dans Pod il suffit de passer la variable _H5P_ENABLED_ à True. De base il est désactivé.
 * La variable _BASE_URL_ contient le hostname de votre pod. L'exemple ci-dessus est dans le cas d'un pod avec serveur de développement sous port standard, sinon vous devrez renseigner correctement ce champ.
-* La variable _H5P_LANGUAGE_ définit le language utilisé par H5PP. Il se base sur les travaux de traductions effectués sur le module original. Il faut donc savoir que la traduction est complète pour l'Anglais et le Norvégien uniquement. Le Français par exemple dispose d'une traduction partielle bien que bientôt terminée. Pour passer au français remplacer 'en' par 'fr'.
+* La variable _H5P_LANGUAGE_ définit le language utilisé par H5PP. Il se base sur les travaux de traductions effectués sur le module original. Il faut donc savoir que la traduction est complète pour l'Anglais et le Norvégien uniquement. Le Français par exemple dispose d'une traduction partielle bien que bientôt terminée. De base le plugin est activé avec la traduction française. Pour passer en anglais il suffit de changer la variable vers 'en'.
 
 Pour l'instant, dans le cadre d'une utilisation simple les autres variables sont à laisser comme telles. Ultérieurement une mise à jour du wiki "Vidéo Interactive" présentera les fonctionnalités avancées de H5PP.
-
-Enfin dans urls.py rajoutez la ligne suivante :
-```
-url(r'^h5p/', include('h5pp.urls'))
-```
-Cela permet la distribution des urls du module.
 
 #### Finalisation
 Pour terminer l'installation il est nécessaire de mettre en place la base de donnée du plugin. Pour cela il suffit de tapez la ligne de commande suivante :
@@ -84,6 +71,6 @@ Pour désinstaller H5PP de votre Pod il faut procéder à plusieurs étapes :
 (django_pod) pod@podvm:~/django_projects/pod$ python manage.py migrate h5pp zero
 (django_pod) pod@podvm:~/django_projects/pod$ pip uninstall H5PP
 ```
-* Supprimez les informations que vous avez ajouté durant l'installation dans les fichiers _settings.py_ et _urls.py_. Puis passez à False la variable H5P_ENABLED de __settings_local.py_.
+* Puis passez à False la variable H5P_ENABLED de __settings_local.py_.
 
 L'application est désormais désinstallée.
