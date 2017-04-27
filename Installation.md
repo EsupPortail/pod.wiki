@@ -506,6 +506,8 @@ De plus, selon la configuration, ils vérifient également la connexion Elastics
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py test core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
 ```
+> Après chaque lancement de tests unitaires il sera nécessaire de réindexer elasticsearch (_voir le chapitre sur Elasticsearch_).
+
 
 ## Serveur de développement
 
