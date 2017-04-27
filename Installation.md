@@ -249,6 +249,10 @@ Il faut modifier le fichier settings.py pour indiquer les chemins ffmpeg et ffpr
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ vim pod_project/settings.py
 ```
 
+La génération des vignettes des vidéos utilise ffmpegthumbnailer. Il est nécessaire de l'ajouter en plus de ffmpeg : 
+```sh
+(django_pod)pod@podvm:~$ sudo apt-get install ffmpegthumbnailer
+```
 
 ### Elasticsearch
 
