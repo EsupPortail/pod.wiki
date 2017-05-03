@@ -1,5 +1,5 @@
 ### Introduction
-Depuis la version 1.6.0 de pod celery est intégré et prêt à l'emploi si besoin. Dans cette page sera décrite les étapes pour configurer celery, installer rabbitmq et quelques exemples de configurations pour réussir à déporter l'encodage sur un autre serveur pour ainsi alléger le serveur qui supporte le client pod.
+Depuis la version 1.6.0 de Pod celery est intégré et prêt à l'emploi si besoin. Dans cette page sera décrite les étapes pour configurer celery, installer rabbitmq et quelques exemples de configurations pour réussir à déporter l'encodage sur un autre serveur pour ainsi alléger le serveur qui supporte le client Pod.
 
 Pour plus d'informations sur celery : [Site officiel de celery](http://www.celeryproject.org/)
 
@@ -38,11 +38,11 @@ $ rabbitmqctl add_vhost votre_vhost
 $ rabbitmqtcl set_permissions -p votre_vhost votre_utilisateur ".*" ".*" ".*"
 ``` 
 #### Celery
-_Celery est intégré à pod dans le fichier requirements.txt à la racine du projet. Pensez à vérifier que vous avez bien installé les prérequis python au passage (n'oubliez pas d'être en environnement virtuel) :_
+_Celery est intégré à Pod dans le fichier requirements.txt à la racine du projet. Pensez à vérifier que vous avez bien installé les prérequis python au passage (n'oubliez pas d'être en environnement virtuel) :_
 ```sh
 (django_pod) pod@podvm:~/django_projects/pod$ pip install -r requirements.txt
 ```
-_Les fichiers relatifs à celery sont déjà créés dans pod. L'installation est donc terminée._
+_Les fichiers relatifs à celery sont déjà créés dans Pod. L'installation est donc terminée._
 ### Configuration
 #### Fichier settings
 _La première chose à faire est de renseigner correctement le fichier **settings_local.py**._
@@ -58,7 +58,7 @@ amqp://votre_utilisateur:votre_mdp@addresse_ip/votre_vhost
 ```
 ### Utilisation
 #### Manuel
-_Vous pouvez désormais lancer un worker celery dans pod. Pour cela il suffit de se rendre dans /pod/pod_project et d'executer la ligne ci-dessous :_
+_Vous pouvez désormais lancer un worker celery dans Pod. Pour cela il suffit de se rendre dans /pod/pod_project et d'executer la ligne ci-dessous :_
 ```sh
 $ celery -A pod_project worker -l info
 ```
@@ -73,10 +73,10 @@ _Le modèle de base contient tout ce qu'il faut pour une utilisation générale 
 Créer ensuite un fichier celeryd dans /etc/default et y renseignez les champs ci-dessous : 
 ```
 CELERYD_NODES="worker1"                                                        # Nom du/des worker(s)
-DJANGO_SETTINGS_MODULE="pod_project.settings"                                  # settings de votre pod
+DJANGO_SETTINGS_MODULE="pod_project.settings"                                  # settings de votre Pod
 CELERY_BIN="/home/pod/.virtualenvs/django_pod/bin/celery"                      # répertoire source de celery
 CELERY_APP="pod_project"                                                       # application où se situe celery
-CELERYD_CHDIR="/home/pod/django_projects/pod/pod_project"                      # répertoire du projet pod (où se trouve manage.py)
+CELERYD_CHDIR="/home/pod/django_projects/pod/pod_project"                      # répertoire du projet Pod (où se trouve manage.py)
 CELERYD_OPTS="--time-limit=86400 --concurrency=1 --maxtasksperchild=1"         # options à appliquer en plus sur le comportement du/des worker(s)
 CELERYD_LOG_FILE="/var/log/celery/%N.log"                                      # fichier log
 CELERYD_PID_FILE="/var/run/celery/%N.pid"                                      # fichier pid
@@ -85,14 +85,14 @@ CELERYD_GROUP="pod"                                                            #
 CELERY_CREATE_DIRS=1                                                           # si celery dispose du droit de création de dossiers
 CELERYD_LOG_LEVEL="INFO"                                                       # niveau d'information qui seront inscrit dans les logs
 ```
-_La configuration ci-dessus est un exemple et s'inspire de la configuration du pod Lillois. Les champs renseignés sont susceptibles de différer selon vos configurations. De plus il ne s'agit là que d'un fichier de configuration simple, il existe beaucoup d'options disponibles : [Documentation complémentaire](http://docs.celeryproject.org/en/3.1/tutorials/daemonizing.html)_
+_La configuration ci-dessus est un exemple et s'inspire de la configuration du Pod Lillois. Les champs renseignés sont susceptibles de différer selon vos configurations. De plus il ne s'agit là que d'un fichier de configuration simple, il existe beaucoup d'options disponibles : [Documentation complémentaire](http://docs.celeryproject.org/en/3.1/tutorials/daemonizing.html)_
 
 Celery est désormais prêt à l'emploi en tant que service : 
 ```sh
 $ sudo /etc/init.d/celeryd start
 ```
 #### Déporter l'encodage
-_Désormais nous savons comment configurer un celery en local. Cependant l'un des gros intérêts de celery pour pod est de pouvoir déporter les tâches d'encodages sur un autre serveur. En pratique le serveur qui sert de frontal web doit disposer d'un celery en mode client qui créer les ordres d'encodages et les envois dans rabbitmq. Ensuite rabbitmq envois les ordres vers le serveur d'encodage et un celery en mode écoute éxecute les instructions._
+_Désormais nous savons comment configurer un celery en local. Cependant l'un des gros intérêts de celery pour Pod est de pouvoir déporter les tâches d'encodages sur un autre serveur. En pratique le serveur qui sert de frontal web doit disposer d'un celery en mode client qui créer les ordres d'encodages et les envois dans rabbitmq. Ensuite rabbitmq envois les ordres vers le serveur d'encodage et un celery en mode écoute éxecute les instructions._
 
 _Sur le serveur d'encodage vous aurez donc :_ 
 * Celery installé. Un fichier /etc/default/celeryd renseigné et éventuellement /etc/init.d/celeryd renseigné. Et le fichier settings_local.py renseigné en pointant correctement les différentes adresses : Pour rabbitmq (vers votre serveur rabbitmq du frontal web), pour la Base de Donnée, pour Elasticsearch et ffmpeg/ffmprobe. 
