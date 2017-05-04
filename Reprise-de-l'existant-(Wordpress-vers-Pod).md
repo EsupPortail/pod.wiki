@@ -97,3 +97,5 @@ Quelques indications sur la structure de cette table :
 </table>
 
 A chaque étape de la migration, une valeur est positionnée dans ce statut; cela permet de savoir où nous en sommes et s'il y a eu des erreurs.
+
+(Rédaction en cours...)
