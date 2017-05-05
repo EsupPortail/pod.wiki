@@ -96,6 +96,57 @@ Quelques indications sur la structure de cette table :
     </tr>
 </table>
 
-A chaque étape de la migration, une valeur est positionnée dans ce statut; cela permet de savoir où nous en sommes et s'il y a eu des erreurs.
+> A chaque étape de la migration, une valeur est positionnée dans ce statut; cela permet de savoir où nous en sommes et s'il y a eu des erreurs.
 
-(Rédaction en cours...)
+* **chapitrage** : booléen permettant de savoir si les chapitres de la vidéo ont été traités. Valeurs possibles : O / N.
+* **message** : message complémentaire d'information ou d'erreur de l'étape courante.
+* **dateDebut** : date et heure de début de la 1° étape de migration de la vidéo.
+* **dateFin** : date et heure de fin de l'étape courante.
+* **tailleFichier** : taille du fichier vidéo, en octets.
+* **idPod** : identifiant d'une vidéo dans Pod.
+
+#### Les étapes de migration d'une vidéo
+Voici les étapes de migration d'une vidéo :
+
+1. Récupération de l'ensemble des données de la vidéo
+
+_Récupération depuis Wordpress de l'ensemble des données concernant la vidéo et définition des attributs pour Pod._
+
+2. Peuplement de la table de travail migration
+
+_Insertion seulement de l'id de la vidéo dans Wordpress et de la date actuelle dans la table migration._
+
+3. Téléchargement du fichier vidéo vers un répertoire local
+
+_Téléchargement, via une requête cURL, du fichier de la vidéo concernée dans le répertoire local media (cf. Fichier de
+configuration)._
+
+4. Transfert de la vidéo, ainsi que l'ensemble de ses données, sur le serveur Pod, via un appel à l'API Rest de Pod
+
+_Appel à l'API Rest, via une requête cURL, pour uploader la vidéo, avec l'ensemble des données définies.
+En cas de modification, seul le fichier vidéo et les disciplines sont mises à jour (pour l'instant)._
+5. Suppression du fichier vidéo du répertoire local
+
+_Suppression du fichier vidéo local_
+
+#### Les données
+##### Les données dans Wordpress
+Les données des vidéos à migrer sont les suivantes :
+* l'id,
+* le titre,
+* la date de publication,
+* le nom du fichier vidéo,
+* le lien de la vidéo,
+* le lien court de la vidéo,
+* la description,
+* le mot de passe,
+* le statut (draft = brouillon, publish = publié, private = privé)
+* les étiquettes,
+* les catégories,
+* les disciplines,
+* les chapitres : un module spécifique UM2 avait été développée permettant le chapitrage des vidéos dans Wordpress,
+* le propriétaire.
+
+##### Les données dans Pod
+(En cours de rédaction...)
+
