@@ -148,5 +148,141 @@ Les données des vidéos à migrer sont les suivantes :
 * le propriétaire.
 
 ##### Les données dans Pod
+Ce module de reprise de l'existant consiste à migrer ces données tout en ayant un minimum "d'intelligence" pour ajouter/calculer les informations nécessaires à Pod.
+
+Ainsi, une fois migrées, nous obtenons les données suivantes pour Pod :
+
+* **l'id Pod** : cet id est un simple auto-increment, donné par les API Rest, et ne correspond pas à l'id Wordpress,
+* **le titre** : identique à celui initial (aux quotes près),
+* **la date de mise en ligne** : identique à la date de publication,
+* **la date de l'évènement** : identique à la date de publication (même si cela n'est pas le cas, cela reste toujours plus proche que de ne rien mettre),
+* **le nom du fichier vidéo** : identique à celui initial (avec une suppression des caractères accentués et autres espaces),
+* **le lien de la vidéo** : lien dans Pod calculé vis-à-vis du nom du fichier vidéo,
+* **la description** : identique à celle initiale (aux quotes près),
+* **le type** : calculé selon la catégorie de la vidéo dans Wordpress ou des mots-clés dans le titre ou la description,
+* **le mot de passe** : identique à celui initial, s'il en existait un,
+* **le statut** : le statut dans Pod est calculé vis-à-vis du statut dans Wordpress et les règles de gestion suivantes : 
+  
+  draft = dans Pod, on positionne le mode Brouillon. Seul le propriétaire peut accéder à la vidéo.
+
+  publish = dans Pod, on positionne le mode Par défaut, publication normale. Tout le monde peut accéder à la vidéo.
+
+  private = dans Pod, on positionne le mode Privé, accès restreint. Tous les utilisateurs connectés au CAS peuvent accéder à la vidéo.
+* **les tags** : les tags de la vidéo dans Pod correspondent aux étiquettes et aux catégories de la vidéo dans Wordpress,
+* **les disciplines** : à l'heure actuelle, j'ai créé dans Pod les mêmes disciplines qui existent dans Wordpress. Une simple table de transcodage est utilisée entre les codes de disciplines Wordpress et les codes de disciplines Pod.
+* **les chapitres** : calculés vis-à-vis des chapitres existants dans le Wordpress,
+* **le propriétaire** : utilisation d'une table de transcodage entre les propriétaires dans Wordpress et ceux dans Pod.
+
+#### Modification du code source
+##### Eléments de paramétrages
+Ce module de reprise de l'existant étant prévu pour n'être lancé qu'une seule fois, certains éléments de paramétrage - autres que ceux figurant dans le fichier de configuration - se retrouvent directement dans le code source, en dur.
+
+Voici la liste de ces éléments :
+<table>
+      <tr>
+         <th>Paramètres en dur</th>
+         <th>Page concernée</th>
+         <th>Commentaires</th>
+      </tr>
+      <tr>
+         <td>Gestion des disciplines</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Liste en dur des disciplines, du style Biologie=1, Chimie=2..., dans la fonction __construct().</td>
+      </tr>
+      <tr>
+         <td>Gestion des propriétaires</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Liste en dur des propriétaires dans la fonction gererProprietaire().</td>
+      </tr>
+      <tr>
+         <td>Gestion des types</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Liste en dur des mots-clés pour gérer les types, dans la fonction gererType().</td>
+      </tr>
+</table>
+
+> Si la base de Pod n'est pas accessible - _typiquement si la table migration et les tables wp\_* du Wordpress a été créée ailleurs que dans la BDD de Pod_ - il est possible de générer un fichier SQL des requêtes qui seront à exécuter sur la base de Pod, une fois la migration réalisée.
+> Pour cela, modifier la valeur de DB_CONNECTION_POD à false, qui se trouve dans le fichier de configuration config.inc.php.
+
+##### Requêtes SQL en lien avec les tables Wordpress
+De nombreuses requêtes SQL attaquent directement les tables Wordpress (wp_*). Là encore, ce module de reprise de l'existant étant prévu pour n'être lancé qu'une seule fois, ces requêtes se trouvent directement dans le code source.
+
+Voici la liste de ces éléments :
+<table>
+      <tr>
+         <th>Requêtes en dur</th>
+         <th>Page concernée</th>
+         <th>Commentaires</th>
+      </tr>
+      <tr>
+         <td>Gestion des chapitres</td>
+         <td>/actions/migrerChapitres.php</td>
+         <td>Récupération des vidéos possédant des chapitres</td>
+      </tr>
+      <tr>
+         <td>Gestion des chapitres</td>
+         <td>/actions/migrerTousLesChapitres.php</td>
+         <td>Récupération des vidéos possédant des chapitres.</td>
+      </tr>
+      <tr>
+         <td>Gestion des vidéos à migrer</td>
+         <td>/actions/recupererVideosDepuisWordpress.php</td>
+         <td>Récupération des vidéos de la base de données du Wordpress<br>UM, et insertion des identifiants dans la 
+         table migration.</td>
+      </tr>
+      <tr>
+         <td>Gestion d'une vidéo/td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Récupération des données d'une vidéo, dans la fonction __construct().</td>
+      </tr>
+      <tr>
+         <td>Gestion des catégories</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Recherche des catégories d'une vidéo, dans la fonction __construct().</td>
+      </tr>
+      <tr>
+         <td>Gestion des étiquettes</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Recherche des étiquettes d'une vidéo, dans la fonction __construct().</td>
+      </tr>
+      <tr>
+         <td>Gestion des disciplines</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Recherche des disciplines d'une vidéo, dans la fonction __construct().</td>
+      </tr>
+      <tr>
+         <td>Gestion des chapitres</td>
+         <td>/lib/Classes/video.class.php</td>
+         <td>Recherche des chapitres d'une vidéo, dans la fonction migrerChapitresVersPod().</td>
+      </tr>
+</table>
+
+#### Utilisation de la solution
+##### Fonctionnalités
+Voici l'ensemble des possibilités offertes par ce système :
+
+<table>
+      <tr>
+         <th>Action</th>
+         <th>Script à exécuter</th>
+         <th>Commentaires</th>
+      </tr>
+</table>
+
 (En cours de rédaction...)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
