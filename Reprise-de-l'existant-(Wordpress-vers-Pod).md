@@ -267,9 +267,83 @@ Voici l'ensemble des possibilités offertes par ce système :
          <th>Script à exécuter</th>
          <th>Commentaires</th>
       </tr>
+      <tr>
+          <td>recupererVideosDepuisWordpress</td>
+          <td>php -f index.php recupererVideosDepuisWordpress</td>
+          <td>Fonctionnalité permettant de récupérer les vidéos de la base de données du Wordpress, et de positionner 
+          les identifiants dans la table migration.<br>A la fin de ce script, la table migration contient l'ensemble 
+          des identifiants des vidéos à récupérer dans le Wordpress.</td>
+      </tr>
+      <tr>
+          <td>migrerVideo</td>
+          <td>php -f index.php migrerVideo 23</td>
+          <td>Fonctionnalité permettant la migration d'une vidéo, identifiée par son id, depuis le Wordpress vers la 
+          plateforme Pod.</td>
+      </tr>
+      <tr>
+          <td>migrerToutesLesVideos</td>
+          <td>php -f index.php migrerToutesLesVideos</td>
+          <td>Fonctionnalité permettant la migration de l'ensemble des vidéos, depuis le Wordpress vers la plateforme 
+          Pod.</td>
+      </tr>
+      <tr>
+          <td>encoderVideo</td>
+          <td>php -f index.php encoderVideo 23</td>
+          <td>Fonctionnalité permettant l'encodage d'une vidéo, identifiée par son id, sur la plateforme Pod.</td>
+      </tr>
+      <tr>
+          <td>encoderToutesLesVideos</td>
+          <td>php -f index.php encoderToutesLesVideos</td>
+          <td>Fonctionnalité permettant l'encodage de l'ensemble des vidéos sur la plateforme Pod.</td>
+      </tr>
+      <tr>
+          <td>migrerChapitres</td>
+          <td>php -f index.php migrerChapitres 23</td>
+          <td>Fonctionnalité permettant d'ajouter les chapitres existants à une vidéo sur Pod.<br>_Si nécessaire, 
+          force la migration de la vidéo sur Pod._</td>
+      </tr>
+      <tr>
+          <td>migrerTousLesChapitres</td>
+          <td>php -f index.php migrerTousLesChapitres</td>
+          <td>Fonctionnalité permettant d'ajouter l'ensemble des chapitres existants aux vidéos sur Pod.<br>Si 
+          nécessaire, force la migration de toutes les vidéos chapitrées sur Pod.</td>
+      </tr>
 </table>
 
+> Dans les exemples ci-dessus, l'identifiant 23 correspond à l'identifiant d'une vidéo dans le Wordpress. A ne pas confondre avec l'identifiant dans Pod, idPod.
+
+Ainsi pour migrer et encoder l'ensemble des vidéos, il ne reste plus qu'à exécuter les commandes suivantes, dans le bon ordre : 
+1.  **php -f index.php recupererVideosDepuisWordpress**
+
+_Alimente la table migration avec les id des vidéos du Wordpress._
+
+2. **php -f index.php migrerToutesLesVideos &**
+
+_Migre l'ensemble des vidéos vers Pod._
+> Selon le nombre et la taille des vidéos, ce traitement peut durer longtemps ! Ne pas oublier le & en fin de commande.
+>
+> Il est possible de suivre ce traitement via la base de données (table migration, champs statut et message) mais aussi via le fichier de logs pod.log.
+
+3. **php -f index.php migrerTousLesChapitres &**
+
+_Migre les chapitres des vidéos vers Pod._
+> Si nécessaire, cette étape 3 peut être réalisée en parallèle de l'étape 2.
+
+4. **php -f index.php encoderToutesLesVideos &**
+
+_Encode l'ensemble des vidéos dans Pod._
+> Selon le nombre et la taille des vidéos, ce traitement peut durer vraiment très
+longtemps ! Ne pas oublier le & en fin de commande.
+>
+> Pour éviter de surcharger le serveur de requêtes d'encodage, j'ai mis en place une sécurité pour que le serveur n'encode que 3 vidéos à la fois.
+A mon avis, ce système est à retravailler, mais le principe est là (cf. _video.class.php, fonction encoderSurPodSiPossible_).
+>
+> Si nécessaire, cette étape 4 peut être réalisée en parallèle des étapes 2 et 3.
+
+##### Remarque importante concernant l'utilisation des API Rest de Pod
 (En cours de rédaction...)
+
+
 
 
 
