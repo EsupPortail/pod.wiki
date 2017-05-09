@@ -340,8 +340,6 @@ A mon avis, ce système est à retravailler, mais le principe est là (cf. _vide
 >
 > Si nécessaire, cette étape 4 peut être réalisée en parallèle des étapes 2 et 3.
 
-##### Remarque importante concernant l'utilisation des API Rest de Pod
-(En cours de rédaction...)
 
 
 
