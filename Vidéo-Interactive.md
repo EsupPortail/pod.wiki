@@ -33,10 +33,10 @@ H5P_LANGUAGE = 'fr'
 BASE_URL = 'http://localhost:8000'
 ```
 * Pour activer le module dans Pod il suffit de passer la variable _H5P_ENABLED_ à True. De base il est désactivé.
-* La variable _BASE_URL_ contient le hostname de votre pod. L'exemple ci-dessus est dans le cas d'un pod avec serveur de développement sous port standard, sinon vous devrez renseigner correctement ce champ. Soit l'adresse IP de votre serveur, soit son nom de domaine.
+* La variable _BASE_URL_ contient le hostname de votre pod. L'exemple ci-dessus est dans le cas d'un pod avec serveur de développement sous port standard, sinon vous devrez renseigner correctement ce champ. Soit l'adresse IP de votre serveur, soit son nom de domaine. 
 * La variable _H5P_LANGUAGE_ définit le language utilisé par H5PP. Il se base sur les travaux de traductions effectués sur le module original. Il faut donc savoir que la traduction est complète pour l'Anglais et le Norvégien uniquement. Le Français par exemple dispose d'une traduction partielle bien que bientôt terminée. De base le plugin est activé avec la traduction française. Pour passer en anglais il suffit de changer la variable vers 'en'.
 
-Pour l'instant, dans le cadre d'une utilisation simple les autres variables sont à laisser comme telles. Ultérieurement une mise à jour du wiki "Vidéo Interactive" présentera les fonctionnalités avancées de H5PP.
+Pour l'instant, dans le cadre d'une utilisation simple **les autres variables sont à laisser comme telles**. Ultérieurement une mise à jour du wiki "Vidéo Interactive" présentera les fonctionnalités avancées de H5PP.
 
 #### Finalisation
 Pour terminer l'installation il est nécessaire de mettre en place la base de donnée du plugin. Pour cela il suffit de tapez la ligne de commande suivante :
@@ -48,7 +48,7 @@ Pour terminer l'installation il est nécessaire de mettre en place la base de do
 Le plugin H5PP est installé mais il ne contient aucun types de contenus. Comme avec le module original H5P il est nécessaire d'installer les librairies de bases qui définissent les types de contenus que vous pourrez créer pour accompagner les vidéos interactives (Les quizz, les jeux, les textes, liens, etc...). 
 Pour cela lancez le serveur de développement avec la commande suivante :
 ```
-(django_pod) pod@podvm:~/django_projects/pod$ python manage.py runserver
+(django_pod) pod@podvm:~/django_projects/pod$ python manage.py runserver ADRESSE_IP/NOM_DNS:PORT
 ```
 Si les étapes précédentes se sont déroulées sans problèmes alors en vous rendant sur le lien _http://<adresse_serveur>/h5p/home/_ vous devriez avoir le menu de configuration du plugin.
 
