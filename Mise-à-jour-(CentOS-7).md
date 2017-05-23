@@ -20,7 +20,7 @@ _Sauvegarde du répertoire de Pod :_
 ```
 _Mise à jour de la copie :_
 ```
-[pod@tspod ~/opt/django_projects/pod_1.5.2]$ git pull origin maste
+[pod@tspod ~/opt/django_projects/pod_1.5.2]$ git pull origin master
 ```
 > **Remarque** : Pour l'environnement de test, il peut s'avérer utile de tester la branche de développement de Pod. Pour ce faire il suffit de replacer master par dev dans la commande précédente :
 >
