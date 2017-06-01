@@ -107,7 +107,78 @@ Quand vous estimez que votre nouvelle fonctionnalité ou votre correctif est ter
 
 Cela va faire une demande de fusion qui sera traité par les responsables du dépot. N'hésitez pas à commenter vos Pull Requests pour décrire les ajouts et/ou modifications effectués et leurs objectifs !
 
-### Le format du code Python
+### Normes de développement pour les nouvelles fonctionnalités
+
+Le projet Pod est amené à acceuillir de nouvelles fonctionnalités durant son développement. Cependant elles ne sont pas forcémment utilisés par tout les établissements, car cela varie selon les besoins de chacuns. Ainsi une règle importante à suivre durant le développement d'une nouvelle fonctionnalité est la suivante : 
+
+Ajouter une fonctionnalité n'est pas l'imposer.
+
+Cela veut dire que Pod doit pouvoir être fonctionnel, même si la nouvelle fonctionnalité développée n'est pas activé ou configuré. De ce fait il va falloir mettre en place un moyen de controler la portée de la nouvelle fonctionnalité sur le code général de l'application.
+
+#### Les variables de configuration
+
+Une chose simple à faire est de définir pour l'application une/des variables constantes dans les fichiers de configuration (settings.py et settings_local.py) pour contrôler l'activation et la desactivation de la fonctionnalité. Cela peut prendre cette forme : 
+
+_Fichier settings_local.py_
+```python
+NEW_APPLICATION = True #False
+```
+Pour activer ou non la nouvelle fonctionnalitée.
+
+_Fichier python existant modifié par votre application_
+```python
+NEW_APPLICATION = getattr(settings, 'NEW_APPLICATION', False)
+```
+Pour chercher la variable dans le fichier de settings. Obtient sa valeur et si la variable n'existe pas lui donne "False" par défaut. Ainsi cela prévient tout type d'erreurs concernant des variables manquantes (Si l'on a pas envie de la fonctionnalité, on peut décider de ne pas ajouter du tout les variables dans le fichier settings pour plus de visibilité).
+
+Cette variable NEW_APPLICATION peut maintenant être utilisé dans le code de Pod pour controler le comportement de la nouvelle fonctionnalité selon si elle est activée ou non). Cela prend souvent la forme d'une condition : 
+
+```python
+if NEW_APPLICATION :
+    <...>
+```
+
+Si notre nouvelle fonctionnalité touche aux templates, une étape supplémentaire est requise pour utiliser notre variable : 
+
+_Fichier settings.py_
+```python
+TEMPLATE_VISIBLE_SETTINGS = (
+        ...,
+        NEW_APPLICATION
+)
+```
+Ainsi notre variable NEW_APPLICATION est chargée au lancement du serveur et peut-être utilisée dans les templates pour générer du code html/js/css selon sa valeur. Par exemple : 
+```html
+{% if NEW_APPLICATION %}
+    <div id=...>
+{% endif %}
+```
+Ainsi on intégre aux pages du contenu uniquement quand la fonctionnalité est activée.
+
+Enfin, si la nouvelle fonctionnalité contient des nouvelles pages, donc des nouveaux urls on doit ajouter ces urls uniquement si elle est activée. Cela permet d'éviter de tomber sur des urls qui ménent à des erreurs si l'application est désactivée.
+
+_Fichier urls.py_
+```python
+if settings.NEW_APPLICATION :
+    urlpatterns += [
+        <url>
+    ]
+```
+On ajoute l'url de l'application dans l'ensemble des urls de Pod uniquement si elle est activée.
+> Par soucis de fonctionnement, les urls relatives aux channels (chaînes) doivent être chargées en dernier. Si vous ajoutez des urls mettez les avant.
+
+Voici tout ce qu'il faut retenir pour controler la portée de la nouvelle application selon si elle est activée ou non.
+
+#### Le format du code Python
 
 Le projet Pod suit la convention "PEP8" ([PEP8](https://www.python.org/dev/peps/pep-0008/)). Il est nécessaire de formater le code python selon ce modèle. 
 <br> _Des logiciels d'édition de code comme par exemple Sublime Text disposent de plugins d'auto-format pour le PEP8 ([Plugin pour SublimeText](https://packagecontrol.io/packages/Python%20PEP8%20Autoformat))_
+
+> Evitez si possible quand vous écrivez du code de mélangez les tabulations et les espaces pour l'indentation. Cela risque de poser des problèmes entre les éditeurs de code 
+
+#### La traduction
+
+De préférence il est conseillé de créer votre nouvelle fonctionnalité en anglais puis de proposer une traduction, si nécessaire, en Français minimum. Cette procédure est à suivre, par exemple, si il y a des ajouts au niveau des templates. 
+
+Pour rappel la procédure à suivre pour traduire votre travail se trouve dans la documentation d'installation : [Traduction](https://github.com/EsupPortail/pod/wiki/Installation#traduction)
+
