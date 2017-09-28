@@ -356,13 +356,13 @@ urlLiveState="http://pod.univ-lille1.fr/liveState"
 ```
 ### Traduction
 
-_la plateforme est par défaut seulement en anglais mais il est possible de la traduire en français_
+_La plateforme est par défaut seulement en anglais et en français mais il est possible d'apporter vos propres traductions_
+En root
 ```sh
 root@podvm:~# aptitude install gettext
 ```
-revenir ensuite en tant qu'utilisateur pod (ctrl+d)
+Revenir ensuite en tant qu'utilisateur pod (ctrl+d). Par défaut le dossier locale se situe à la racine du projet :
 ```sh
-(django_pod)pod@podvm:~/django_projects/pod/pod_project$ mkdir locale
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ ls -l
   total 956
   drwxr-xr-x 7 pod pod   4096 mai   19 16:00 core
@@ -375,7 +375,7 @@ revenir ensuite en tant qu'utilisateur pod (ctrl+d)
   -rwxr-xr-x 1 pod pod 730429 avril 25 17:24 schema_bdd.jpg
 ```
 
-La commande ci-après va créer un fichier nommé django.po avec toutes les phrases clés de la plateforme qu'il faut traduire.
+La commande ci-après va créer un fichier nommé django.po avec toutes les phrases clés de la plateforme qu'il est nécessaire de traduire. Encore une fois par défaut ce fichier est déjà renseigné en Anglais + Français. Il est tenu à jour à chaque releases. Cette manipulation est à faire si vous faites vos propres modifications, dans ce cas cette commande va ajouter dans le fichier django.po les phrases qui n'ont pas encore de traduction.
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py makemessages -l fr
   processing locale fr
@@ -385,7 +385,17 @@ La commande ci-après va créer un fichier nommé django.po avec toutes les phra
   -rw-r--r-- 1 pod pod 61855 mai   19 16:43 django.po
 ```
 Ce fichier peut être édité directement (avec vim ou poedit).
-Une version traduite en français et maintenu lors du développement est disponible dans le répertoire traduction à la racine du projet. Il vous suffit de copier ce fichier dans le répertoire pod_project/locale/fr/LC_MESSAGES. Vous également personnaliser les traductions une fois ce fichier copié. 
+Une phrase se traduit selon ce modèle : 
+```sh
+#: core/forms.py:63
+msgid "Please indicate the result of the following operation hereunder"
+msgstr "Veuillez compléter le champ ci-dessous avec le résultat de l'opération"
+```
+**core/forms.py:63** correspond au fichier contenant la phrase à traduire ainsi que sa ligne
+
+**msgid** la phrase originale
+
+**msgstr** la phrase traduite
 
 Une fois le fichier renseigné avec les traductions, il faut le compiler.
 
@@ -394,6 +404,7 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ django-admin.py compilemessages
   processing file django.po in /home/pod/django_projects/pod/pod_project/locale/fr/LC_MESSAGES
 ```
+Cela génère un fichier django.mo (votre .po compilé).
 
 ## Thème
 
