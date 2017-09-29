@@ -253,6 +253,10 @@ La génération des vignettes des vidéos utilise ffmpegthumbnailer. Il est néc
 ```sh
 (django_pod)pod@podvm:~$ sudo apt-get install ffmpegthumbnailer
 ```
+Depuis la version 1.6.0 la génération de la prévisualisation (overview) utilise imagemagick (Si vous êtes sur un autre système que Linux, il existe aussi ce paquet sous MacOS et Windows : [imagemagick](https://www.imagemagick.org/script/download.php))
+```sh
+(django_pod)pod@podvm:~$ sudo apt-get install imagemagick
+```
 
 ### Elasticsearch
 
