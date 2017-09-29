@@ -180,6 +180,11 @@ FFMPEG = '/opt/ffmpeg/ffmpeg-3.1.1-64bit-static/ffmpeg'
 FFPROBE = '/opt/ffmpeg/ffmpeg-3.1.1-64bit-static/ffprobe'
 ```
 
+Depuis la version 1.6.0 la génération de la prévisualisation (overview) utilise imagemagick (Vous pouvez aussi récupérer manuellement le paquet : [imagemagick](https://www.imagemagick.org/script/download.php))
+```
+[root@tspod ~]# yum install ImageMagick*
+```
+
 ### FFMPEGTHUMBNAILER
 _Utilisé pour l'encodage des vignettes (plus rapide que ffmpeg dans ce cas là)._
 Installation décrite à cette adresse :  http://linoxide.com/linux-how-to/install-ffmpeg-centos-7/
