@@ -358,6 +358,29 @@ urlserver= "http://pod.univ-lille1.fr/mediacourses_add/"
 #######################################################
 urlLiveState="http://pod.univ-lille1.fr/liveState"
 ```
+
+### Optionnel : CAS et LDAP
+Par défaut l'authentification sur le site se fait localement. Cependant, il est possible d'utiliser l'authentification CAS pour avoir accès au site. De plus il est possible de peupler la base de données du site avec les utilisateurs provenant d'un annuaire LDAP. Quand c'est le cas, un utilisateur du LDAP s'authentifiant par le CAS avec succès se verra inscrit dans la base Utilisateurs de Pod. Il s'agit là d'un import par la connexion de l'utilisateur, et pas d'un import global de tout les utilisateurs enregistrés dans le LDAP.
+
+Pour activer l'authentification par le CAS il faut, dans le fichier settings_local.py, modifier la valeur de la variable USE_CAS à True. Et renseigner au minimum l'adresse du CAS dans la variable CAS_SERVER_URL.
+Pour activer le peuplement de la BDD en utilisant LDAP il faut passer la variable USE_LDAP_TO_POPULATE_USER à True. Normalement cette variable est par défaut sur cette valeur.
+
+Quand le peuplement par LDAP est activé il est ensuite nécessaire de renseigner les variables dans la catégorie _"LDAP settings"_ du fichier. 
+Par défaut dans la variable AUTH_LDAP_USER_SEARCH, l'identifiant utilisateur recherché est l'attribut 'uid' dans le LDAP. Si vous n'utilisez pas ce nom d'attribut vous pouvez changez : 
+```python
+"(uid=%(uid)s)"
+```
+par
+```python
+"(<votre_attribut>=%(uid)s)"
+```
+
+Pour le moment le site Pod récupère quatres informations du LDAP pour completer sa base de données : 
+- Le prénom
+- Le nom de famille
+- L'adresse mail
+- L'affiliation
+
 ### Traduction
 
 _La plateforme est par défaut seulement en anglais et en français mais il est possible d'apporter vos propres traductions_
@@ -540,7 +563,7 @@ Vérifier l'accès à la plateforme en saisissant les paramètres fournis http:/
 
 > Avant la mise en production, il faut vérifier le fonctionnement de la plateforme dont l'ajout d'une vidéo, son encodage et sa suppression. 
 
-> Attention, pour ajouter une vidéo, Il faut se rendre dans la partie administration de la plateforme pour créer au moins un type de vidéo (champs obligatoires)
+> Attention, pour ajouter une vidéo, il doit y avoir au moins un type de vidéo disponible. Si vous avez correctement peuplé votre base de données avec le fichier initial_data.json vous devez au moins avoir other/autres.
 
 > il faut vérifier l'authentification CAS, le moteur de recherche etc.
 
