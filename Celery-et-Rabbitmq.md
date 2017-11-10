@@ -72,7 +72,7 @@ CELERY_BROKER = "amqp://guest@localhost//"             # Definit le message brok
 #     external_command( 'ssh hpc process %s' % video.id )
 #
 ``` 
-_**ENCODE_VIDEO** est une variable contenant le nom de la fonction qui surchargera/remplacera la fonction actuelle qui se lance à l'encodage d'une vidéo, par defaut cette variable pointe vers une fonction 'encode_video(video)' définit avant.
+_**ENCODE_VIDEO** est une variable contenant le nom de la fonction qui surchargera/remplacera la fonction actuelle qui se lance à l'encodage d'une vidéo, par defaut cette variable pointe vers une fonction 'encode_video(video)' définit avant._
 
 _**CELERY_BROKER** est une variable contenant l'adresse de connexion vers le serveur rabbitmq. De base en local c'est ce qui est déjà écrit ci-dessus avec l'utilisateur guest rabbitmq non modifié avec l'hôte virtuel standard ('/'). Sinon ce serait :_
 ```
