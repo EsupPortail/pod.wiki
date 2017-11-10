@@ -45,17 +45,41 @@ _Celery est intégré à Pod dans le fichier requirements.txt à la racine du pr
 _Les fichiers relatifs à celery sont déjà créés dans Pod. L'installation est donc terminée._
 ### Configuration
 #### Fichier settings
-_La première chose à faire est de renseigner correctement le fichier **settings_local.py**._
-```
-CELERY_TO_ENCODE = True                                # Active ou non celery
-CELERY_NAME = "pod_project"                            # Projet où s'exerce celery
+_La première chose à faire est de renseigner et décommenter correctement le fichier **settings_local.py**._
+```                                                                    
+# Encode with Celery
+#--------------------
+#from pod_project.tasks import task_start_encode       # Fonction d'encodage.
+#def encode_video(video):
+#   task_start_encode.delay(video)
+
+#ENCODE_VIDEO = encode_video                           # Active ou non celery si la variable est decommenté.
+CELERY_NAME = "pod_project"                            # Projet où s'exerce celery 
 CELERY_BACKEND = "amqp"                                # Message broker utilisé, ici rabbitmq
 CELERY_BROKER = "amqp://guest@localhost//"             # Definit le message broker.
+
+# Encode with an external command
+#--------------------------------
+# ENCODE_VIDEO = encode_video                          # Active ou non l'encodage par commande extérieure si décommenté.
+# def external_command(command):                       # Fonction qui décrit la commande extérieure
+#     (status,out) = commands.getstatusoutput(command)
+#     logging.getLogger(__name__).info(
+#         'command %s exited with %s outputed %s' %
+#         ( command, status, out )
+#     )
+#
+# def encode_video(video):                             # Fonction d'encodage.
+#     external_command( 'ssh hpc process %s' % video.id )
+#
 ``` 
+_**ENCODE_VIDEO** est une variable contenant le nom de la fonction qui surchargera/remplacera la fonction actuelle qui se lance à l'encodage d'une vidéo, par defaut cette variable pointe vers une fonction 'encode_video(video)' définit avant.
 _**CELERY_BROKER** est une variable contenant l'adresse de connexion vers le serveur rabbitmq. De base en local c'est ce qui est déjà écrit ci-dessus avec l'utilisateur guest rabbitmq non modifié avec l'hôte virtuel standard ('/'). Sinon ce serait :_
 ```
 amqp://votre_utilisateur:votre_mdp@addresse_ip/votre_vhost
 ```
+
+Vous pouvez choisir d'utiliser Celery (bloc _'Encode with Celery'_) ou des commandes extérieures (bloc _'Encode with an external command'_) pour encoder. Dans notre cas c'est Celery qui nous intéresse. Quoique vous fassiez les variables de bases déjà décommenté dans le sample doivent rester telle quelle, même si Celery n'est pas utilisé.
+
 ### Utilisation
 #### Manuel
 _Vous pouvez désormais lancer un worker celery dans Pod. Pour cela il suffit de se rendre dans /pod/pod_project et d'executer la ligne ci-dessous :_
