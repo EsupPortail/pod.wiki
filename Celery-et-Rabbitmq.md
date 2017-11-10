@@ -73,12 +73,15 @@ CELERY_BROKER = "amqp://guest@localhost//"             # Definit le message brok
 #
 ``` 
 _**ENCODE_VIDEO** est une variable contenant le nom de la fonction qui surchargera/remplacera la fonction actuelle qui se lance à l'encodage d'une vidéo, par defaut cette variable pointe vers une fonction 'encode_video(video)' définit avant.
+
 _**CELERY_BROKER** est une variable contenant l'adresse de connexion vers le serveur rabbitmq. De base en local c'est ce qui est déjà écrit ci-dessus avec l'utilisateur guest rabbitmq non modifié avec l'hôte virtuel standard ('/'). Sinon ce serait :_
 ```
 amqp://votre_utilisateur:votre_mdp@addresse_ip/votre_vhost
 ```
 
-Vous pouvez choisir d'utiliser Celery (bloc _'Encode with Celery'_) ou des commandes extérieures (bloc _'Encode with an external command'_) pour encoder. Dans notre cas c'est Celery qui nous intéresse. Quoique vous fassiez les variables de bases déjà décommenté dans le sample doivent rester telle quelle, même si Celery n'est pas utilisé.
+Vous pouvez choisir d'utiliser Celery (bloc _'Encode with Celery'_) ou des commandes extérieures (bloc _'Encode with an external command'_) pour encoder. 
+
+Dans notre cas c'est Celery qui nous intéresse. Quoique vous fassiez les variables de bases déjà décommenté dans le sample doivent rester telle quelle, même si Celery n'est pas utilisé.
 
 ### Utilisation
 #### Manuel
