@@ -131,4 +131,78 @@ _Les paramêtres suivants sont uniquement pris en compte par l'application si US
          <td>('employee', 'faculty')</td>
      </tr>
 </table>
-     
+
+#### Paramêtres pour l'internationalisation et les traductions
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>LANGUAGE_CODE</td>
+         <td>string</td>
+         <td>Code language par défaut de l'application. Permet notamment le choix de langue par défaut d'un utilisateur consultant le site</td>
+         <td>'fr'</td>
+     </tr><tr>
+         <td>LANGUAGES</td>
+         <td>tuple</td>
+         <td>Liste des langues disponibles pour l'application. Sous la forme ('CODE_LANGUAGE', 'NOM_LANGUAGE')</td>
+         <td>( ('fr', 'Français'),('en', 'English') )</td>
+     </tr><tr>
+         <td>MODELTRANSLATION_DEFAULT_LANGUAGE</td>
+         <td>string</td>
+         <td>Code language par défaut pour les traductions des modèles</td>
+         <td>'fr'</td>
+     </tr><tr>
+         <td>MODELTRANSLATION_FALLBACK_LANGUAGES</td>
+         <td>tuple</td>
+         <td>Langues alternatives pour la traduction des modèles. Si une traduction n'est pas disponible dans une langue, il recherchera une traduction dans une autre selon un ordre définit.</td>
+         <td>('fr', 'en')</td>
+     </tr>
+</table>
+
+#### Paramêtres des chemins et accès
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>BASE_DIR</td>
+         <td>string</td>
+         <td>Répertoire de base contenant la racine du projet</td>
+         <td>os.path.dirname(os.path.dirname(__file__))</td>
+     </tr><tr>
+         <td>FILE_UPLOAD_TEMP_DIR</td>
+         <td>string</td>
+         <td>Répertoire des données temporaires pendant la mise en ligne de fichiers. Répertoire par défaut du système si la variable n'est pas renseignée.</td>
+         <td>os.path.join(os.path.sep, 'var', 'tmp')</td>
+     </tr><tr>
+         <td>STATIC_URL</td>
+         <td>string</td>
+         <td>URL relatif pour l'accès aux fichiers statiques.</td>
+         <td>'/static/'</td>
+     </tr><tr>
+         <td>STATIC_ROOT</td>
+         <td>string</td>
+         <td>Répertoire où seront entreposés les fichiers statiques</td>
+         <td>os.path.join(BASE_DIR, 'static')</td>
+     </tr><tr>
+         <td>MEDIA_URL</td>
+         <td>string</td>
+         <td>URL relatif pour l'accès aux fichiers médias.</td>
+         <td>'/media/'</td>
+     </tr><tr>
+         <td>MEDIA_ROOT</td>
+         <td>string</td>
+         <td>Répertoire où seront entreposés les fichiers médias</td>
+         <td>os.path.join(BASE_DIR, 'media')</td>
+     </tr><tr>
+         <td>CKEDITOR_UPLOAD_PATH</td>
+         <td>string</td>
+         <td>Répertoire pour les fichiers medias mises en ligne par CKEDITOR</td>
+         <td>os.path.join(MEDIA_ROOT, 'uploads')</td>
+     </tr>
+</table>
