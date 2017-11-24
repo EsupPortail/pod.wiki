@@ -117,18 +117,19 @@ _il faut faire une copie des fichiers de configuration._
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l
-total 60
--rwxr-xr-x 1 pod pod  2251 janv.  4 14:38 ckeditor.py
--rw-r--r-- 1 pod pod   289 nov.   8 16:20 cursusCodes.py
--rwxr-xr-x 1 pod pod     0 nov.   8 16:20 __init__.py
--rwxr-xr-x 1 pod pod  4465 nov.   8 16:20 ISOLanguageCodes.py
--rw-r--r-- 1 pod pod  3530 nov.   8 16:20 rest_curl_sample.txt
--rw-r--r-- 1 pod pod  3530 nov.   9 10:19 rest_curl.txt
--rw-r--r-- 1 pod pod   916 janv.  4 14:38 rest_router.py
--rw-r--r-- 1 pod pod 10182 nov.  10 13:35 settings_local-sample.py
--rwxr-xr-x 1 pod pod  6528 janv.  4 14:38 settings-sample.py
--rwxr-xr-x 1 pod pod  5532 janv.  4 14:38 urls-sample.py
--rw-r--r-- 1 pod pod   397 janv.  4 14:38 wsgi-sample.py
+total 160
+-rw-r--r-- 1 pod pod   653 juin  23 13:15 celery.py
+-rwxr-xr-x 1 pod pod  2251 juin  23 13:15 ckeditor.py
+-rw-r--r-- 1 pod pod   289 juin  23 13:15 cursusCodes.py
+-rwxr-xr-x 1 pod pod   285 nov.  10 16:34 __init__.py
+-rwxr-xr-x 1 pod pod  4465 juin  23 13:15 ISOLanguageCodes.py
+-rw-r--r-- 1 pod pod  3901 juin  23 13:15 rest_curl_sample.txt
+-rw-r--r-- 1 pod pod   916 juin  23 13:15 rest_router.py
+-rw-r--r-- 1 pod pod 13972 nov.  21 12:02 settings_local-sample.py
+-rwxr-xr-x 1 pod pod  6603 nov.  21 12:02 settings-sample.py
+-rw-r--r-- 1 pod pod   287 juin  23 13:15 tasks.py
+-rwxr-xr-x 1 pod pod  7806 nov.  21 12:02 urls-sample.py
+-rw-r--r-- 1 pod pod   397 juin  23 13:15 wsgi-sample.py
 ```
 
 _On commence par le fichier **wsgi-sample.py**_
@@ -144,13 +145,24 @@ _Ensuite, on fait de même pour les fichiers de configuration principaux : **set
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ cp settings_local-sample.py settings_local.py
 ```
 Dans le fichier settings_local, il faut renseigner les noms et adresses mail des administrateurs. Ensuite, la variable DEBUG doit etre laissé à True en mode développement, ca permet d'afficher les erreurs dans le navigateur lors de la navigation. Par contre, il faut la mettre à False en production.
-De même pour la base de données, il faut utiliser sqlite pour les tests et mysql pour la production.
-Allowed hosts doit contenir la ou les adresses de connexion à la plateforme.
-media_root est le chemin pour accéder aux fichiers media. C'est dans ce répertore que vont être stockés les vidéos et leur encodage.
-Il faut ensuite configurer le mail, le cas et éventuellement le ldap.
+
+De même pour la base de données, il faut utiliser sqlite pour les tests et d'autres SGBD (mysql, postgreSQL, etc...) pour la production.
+
+ALLOWED_HOSTS doit contenir la ou les adresses de connexion à la plateforme.
+
+MEDIA_ROOT est le chemin pour accéder aux fichiers media. C'est dans ce répertore que vont être stockés les vidéos et leur encodage.
+
+Il faut ensuite configurer le mail, le CAS et éventuellement le ldap.
+
 Si vous n'utilisez pas les fonctions de Streaming, live diffusion vous devez faire attention à laisser vide les champs fms_live_url et fms_root_url. 
+
 En début de fichier le champ secret_key doit être renseigné. Vous pouvez trouver des générateurs de clé django sur internet.
+
 Pour finir, il faut personnaliser les variables de template et d'établissement.
+
+> _Pour plus d'informations vous pouvez consulter la page de référencement des paramêtres du fichier settings_local.py_
+>
+> ([Table des paramêtres](https://github.com/EsupPortail/pod/wiki/Table-des-parametres))
 
 _Il reste ensuite le fichier **urls-sample.py**_
 ```sh
