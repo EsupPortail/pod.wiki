@@ -79,3 +79,56 @@ Cette table rassemble les paramêtres de l'application présents dans le fichier
          <td>True</td>
    </tr>
 </table>
+
+#### Paramêtres LDAP
+_Les paramêtres suivants sont uniquement pris en compte par l'application si USE_CAS est à True._
+
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>AUTH_LDAP_SERVER_URI</td>
+         <td>string</td>
+         <td>Adresse du LDAP sous format ldap://adresse.exemple.fr</td>
+         <td>'ldap://ldap.univ.fr'</td>
+     </tr><tr>
+         <td>AUTH_LDAP_BIND_DN</td>
+         <td>string</td>
+         <td>Si l'accès en anonyme au LDAP est interdit, spécifier les informations de l'utilisateur à utiliser</td>
+         <td>' '</td>
+     </tr><tr>
+         <td>AUTH_LDAP_BIND_PASSWORD</td>
+         <td>string</td>
+         <td>Si l'accès en anonyme au LDAP est interdit, spécifier le mot de passe de l'utilisateur utilisé</td>
+         <td>' '</td>
+     </tr><tr>
+         <td>AUTH_LDAP_SCOPE</td>
+         <td>string</td>
+         <td>Précision de la recherche dans l'annuaire à utiliser</td>
+         <td>'ONELEVEL'</td>
+     </tr><tr>
+         <td>AUTH_LDAP_USER_SEARCH</td>
+         <td>tuple</td>
+         <td>Filtre de la recherche dans l'annuaire à utiliser</td>
+         <td>('ou=people,dc=univ,dc=fr', "(uid=%(uid)s)")</td>
+     </tr><tr>
+         <td>AUTH_LDAP_UID_TEST</td>
+         <td>string</td>
+         <td>UID de l'utilisateur de test à utiliser</td>
+         <td>" "</td>
+     </tr><tr>
+         <td>AUTH_USER_ATTR_MAP</td>
+         <td>dictionary</td>
+         <td>Ensemble des attributs utilisateurs Pod et leurs équivalences LDAP</td>
+         <td>{ 'first_name': 'givenName','last_name': 'sn','email': 'mailLocalAddress','affiliation': 'eduPersonPrimaryAffiliation'}</td>
+     </tr><tr>
+         <td>AFFILIATION_STAFF</td>
+         <td>tuple</td>
+         <td>Type d'affiliation utilisateur LDAP à identifier comme STAFF dans la base de données de Pod</td>
+         <td>('employee', 'faculty')</td>
+     </tr>
+</table>
+     
