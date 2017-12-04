@@ -456,7 +456,7 @@ Cela génère un fichier django.mo (votre .po compilé).
 
 1°) Dupliquer le dossier « core/theme/LILLE1 » et son contenu vers un dossier « core/theme/nom_du_theme ».
 
-2°) Dans le fichier « pod_project/settings-local.py », remplacer « TEMPLATE_THEME = 'DEFAULT' » par « TEMPLATE_THEME = 'nom_du_theme' ».
+2°) Dans le fichier « pod_project/settings_local.py », remplacer « TEMPLATE_THEME = 'DEFAULT' » par « TEMPLATE_THEME = 'nom_du_theme' ».
 
 3°) Les images, styles et éléments de template personnalisables de votre instance se trouvent maintenant respectivement dans les sous-dossiers:
 
@@ -464,7 +464,7 @@ Cela génère un fichier django.mo (votre .po compilé).
 - « core/theme/nom_du_theme/assets/css »,
 - « core/theme/nom_du_theme/templates ».
 
-4°)  Toujours dans le fichier « pod_project/settings-local.py »
+4°)  Toujours dans le fichier « pod_project/settings_local.py »
 
 - « TEMPLATE_USE_PRE_HEADER » et « TEMPLATE_USE_FOOTER » positionné à « False » donnera une mise en page standard, sans « footer » ni « pre-header » ;
 - « TEMPLATE_USE_PRE_HEADER » et « TEMPLATE_USE_FOOTER » positionné à une autre valeur permettra d’utiliser ces éléments de mise en page.
