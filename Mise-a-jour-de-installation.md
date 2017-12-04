@@ -109,26 +109,26 @@ Vérifier l'accès à la plateforme en saisissant les paramètres fournis http:/
 
 -------------------------------------------------
 
-> Si tout est ok, on supprime la copie (rm -rf pod_next), on recrée une copie "point de restauration" (cp -r pod pod.back.YYYY-MM-DD)
+1. Si tout est ok, on supprime la copie (rm -rf pod_next), on recrée une copie "point de restauration" (cp -r pod pod.back.YYYY-MM-DD)
 
-> **Attention**, vérification qu'aucun encodage ne se déroule avant de relancer le frontal web avant de le redémarrer au risque d'arrêter l'encodage 
+2. **Attention**, vérification qu'aucun encodage ne se déroule avant de relancer le frontal web avant de le redémarrer au risque d'arrêter l'encodage 
 ```
 ps auxf | grep ffmpeg
 ```
 
-> Mettre le frontal web en maintenance (changement de vhost, tout rediriger vers un html etc.)
+3. Mettre le frontal web en maintenance (changement de vhost, tout rediriger vers un html etc.)
 
-> Mise à jour de la version de production : reprendre les étapes 2, 3 et 4
+4. Mise à jour de la version de production : reprendre les étapes 2, 3 et 4
 
-> Vérifier les modifications spécifiques à la version de Pod si besoin (settings.py, settings_local.py, urls.py, etc…)
+5. Vérifier les modifications spécifiques à la version de Pod si besoin (settings.py, settings_local.py, urls.py, etc…)
 
-> Supprimer le répertoire static se situant à la racine du projet (normalement dans ce même répertoire) :
+6. Supprimer le répertoire static se situant à la racine du projet (normalement dans ce même répertoire) :
 ```sh
  (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ mv static static.bak 
 ```
 (je n''ai plus le droit de faire des rm suite à de mauvaises manip :-) )
 
-> Lancement du collecstatic pour recréer ce répertoire et ré-importer tous les fichiers static nécessaire
+7. Lancement du collecstatic pour recréer ce répertoire et ré-importer tous les fichiers static nécessaire
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py collectstatic
 ```
