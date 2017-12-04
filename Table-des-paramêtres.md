@@ -32,6 +32,11 @@ Cette table rassemble les paramêtres de l'application présents dans le fichier
          <td>string</td>
          <td>Fuseau horaire utilisé par l'application</td>
          <td>'Europe/Paris'</td>
+     </tr><tr>
+         <td>SITE_ID</td>
+         <td>int</td>
+         <td>Identifiant du site utilisé dans la table django_site de la base de données. Utilisé par flat page</td>
+         <td>1</td>
      </tr>
 </table>
 
@@ -206,3 +211,145 @@ _Les paramêtres suivants sont uniquement pris en compte par l'application si US
          <td>os.path.join(MEDIA_ROOT, 'uploads')</td>
      </tr>
 </table>
+
+#### Paramêtres du courriel
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>EMAIL_HOST</td>
+         <td>string</td>
+         <td>Hôte / serveur ftp à utiliser pour l'envoi de courriels</td>
+         <td>'smtp.univ.fr'</td>
+     </tr><tr>
+         <td>EMAIL_PORT</td>
+         <td>int</td>
+         <td>Port du serveur ftp utilisé pour l'envoi de courriels</td>
+         <td>25</td>
+     </tr><tr>
+         <td>DEFAULT_FROM_EMAIL</td>
+         <td>string</td>
+         <td>Adresse à utiliser pour l'envoi automatique de courriels à destination des utilisateurs</td>
+         <td>'noreply@univ.fr'</td>
+     </tr><tr>
+         <td>HELP_MAIL</td>
+         <td>string</td>
+         <td>Adresse qui recevra les courriels envoyés par les utilisateurs par le biais du formulaire "Contactez nous"</td>
+         <td>'support@univ.fr'</td>
+     </tr><tr>
+         <td>EMAIL_ON_ENCODING_COMPLETION</td>
+         <td>boolean</td>
+         <td>Active ou non l'envoi d'un mail à la fin de l'encodage d'une vidéo. Ne concerne pas les encodages lancés par le biais du panneau d'administration.</td>
+         <td>False</td>
+     </tr>
+</table>
+
+#### Paramêtres du thême et des templates
+_Les paramêtres nécessitant un chemin d'accès sont relatifs au dossier de votre thème. Dans core/theme/<VOTRE_THEME>._
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>TEMPLATE_THEME</td>
+         <td>string</td>
+         <td>Template à utiliser pour le thème (présent dans core/theme)</td>
+         <td>'DEFAULT'</td>
+     </tr><tr>
+         <td>TITLE_SITE</td>
+         <td>string</td>
+         <td>Titre à utiliser pour le site</td>
+         <td>'Pod'</td>
+     </tr><tr>
+         <td>TITLE_ETB</td>
+         <td>string</td>
+         <td>Nom de l'établissement rattaché à cette instance de Pod</td>
+         <td>'University name'</td>
+     </tr><tr>
+         <td>LOGO_SITE</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour le logo complet (avec titre) du site</td>
+         <td>'images/logo_compact.png'</td>
+     </tr><tr>
+         <td>LOGO_COMPACT_SITE</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour le logo compact (sans titre) du site</td>
+         <td>'images/logo_compact.png'</td>
+     </tr><tr>
+         <td>LOGO_ETB</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour le logo de l'établissement</td>
+         <td>'images/lille1_top-01.png'</td>
+     </tr><tr>
+         <td>LOGO_PLAYER</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour le logo du lecteur vidéo</td>
+         <td>'images/logo_white_compact.png'</td>
+     </tr><tr>
+         <td>SERV_LOGO</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour le logo du service mettant à disposition le site</td>
+         <td>'images/semm.png'</td>
+     </tr><tr>
+         <td>DEFAULT_IMG</td>
+         <td>string</td>
+         <td>Chemin d'accès vers le fichier image utilisé pour l'image par défault des vidéos sans vignettes</td>
+         <td>'images/default.png'</td>
+    </tr><tr>
+         <td>FILTER_USER_MENU</td>
+         <td>tuple</td>
+         <td>Subdivisions alphabétique à utiliser pour le menu qui répertorie les utilisateurs par noms</td>
+         <td>('[a-d]', '[e-h]', '[i-l]', '[m-p]', '[q-t]', '[u-z]')</td>
+    </tr><tr>
+         <td>TEMPLATE_USE_PRE_HEADER</td>
+         <td>boolean</td>
+         <td>Autorise ou non la surcharge de l'entête des templates par un fichier template personnalisé</td>
+         <td>True</td>
+    </tr><tr>
+         <td>TEMPLATE_USE_FOOTER</td>
+         <td>boolean</td>
+         <td>Autorise ou non la surcharge du pied de page des templates par un fichier template personnalisé</td>
+         <td>True</td>
+    </tr>
+</table>
+
+#### Paramêtres relatif à l'ergonomie
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>HOMEPAGE_NBR_CONTENTS_SHOWN</td>
+         <td>int</td>
+         <td>Nombre de vidéos mise en avant à afficher sur la page d'acceuil</td>
+         <td>9</td>
+     </tr><tr>
+         <td>HOMEPAGE_SHOWS_PASSWORDED</td>
+         <td>boolean</td>
+         <td>Autorise ou non les vidéos protégées par mot de passe dans la liste des vidéos à afficher sur la page d'acceuil</td>
+         <td>False</td>
+     </tr><tr>
+         <td>HOMEPAGE_SHOWS_RESTRICTED</td>
+         <td>boolean</td>
+         <td>Autorise ou non les vidéos protégées par authentification dans la liste des vidéos à afficher sur la page d'acceuil</td>
+     </tr><tr>
+         <td>MENUBAR_HIDE_INACTIVE_OWNERS</td>
+         <td>boolean</td>
+         <td>Autorise ou non l'affichage des utilisateurs inactifs dans le menu "Utilisateurs" de la barre de navigation</td>
+         <td>False</td>
+     </tr><tr>
+         <td>MENUBAR_SHOW_STAFF_OWNERS_ONLY</td>
+         <td>boolean</td>
+         <td>Affiche uniquement, si activé, les utilisateurs 'staff' dans le menu "Utilisateurs" de la barre de navigation</td>
+         <td>False</td>
+     </tr>
+</table>
+
+         
