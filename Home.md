@@ -12,6 +12,7 @@
 ---------------------------------
 ### Contribuer
 > - [Contribuer au projet Pod](https://github.com/EsupPortail/pod/wiki/Contribuer-au-projet-Pod)
+> - [Table des paramêtres](https://github.com/EsupPortail/pod/wiki/Table-des-param%C3%AAtres)
 
 ---------------------------------
 ### Divers
