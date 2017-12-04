@@ -37,6 +37,11 @@ Cette table rassemble les paramêtres de l'application présents dans le fichier
          <td>int</td>
          <td>Identifiant du site utilisé dans la table django_site de la base de données. Utilisé par flat page</td>
          <td>1</td>
+     </tr><tr>
+         <td>ES_URL</td>
+         <td>array</td>
+         <td>Adresse et port du service Elasticsearch pour le moteur de recherche</td>
+         <td>['http://127.0.0.1:9200/']</td>
      </tr>
 </table>
 
@@ -244,7 +249,12 @@ _Les paramêtres suivants sont uniquement pris en compte par l'application si US
          <td>boolean</td>
          <td>Active ou non l'envoi d'un mail à la fin de l'encodage d'une vidéo. Ne concerne pas les encodages lancés par le biais du panneau d'administration.</td>
          <td>False</td>
-     </tr>
+     </tr><tr>
+         <td>REPORT_VIDEO_MAIL_TO</td>
+         <td>tuple</td>
+         <td>Adresse mail à utiliser qui recevra les signalements de vidéos</td>
+         <td>['alert@univ.fr']</td>
+    </tr>
 </table>
 
 #### Paramêtres du thême et des templates
@@ -352,4 +362,175 @@ _Les paramêtres nécessitant un chemin d'accès sont relatifs au dossier de vot
      </tr>
 </table>
 
-         
+#### Paramêtres pour l'encodage vidéo
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>ENCODE_WEBM</td>
+         <td>boolean</td>
+         <td>Ajoute ou non l'encodage au format webm des vidéos</td>
+         <td>True</td>
+     </tr><tr>
+         <td>ENCODE_WAV</td>
+         <td>boolean</td>
+         <td>Ajoute ou non l'encodage au format wav des fichiers audios</td>
+         <td>True</td>
+     </tr><tr>
+         <td>FFMPEG</td>
+         <td>string</td>
+         <td>Chemin d'accès vers l'application ffmpeg à utiliser pour l'encodage vidéo</td>
+         <td>'/usr/local/ffmpeg/ffmpeg'</td>
+     </tr><tr>
+         <td>FFPROBE</td>
+         <td>string</td>
+         <td>Chemin d'accès vers l'application ffprobe à utiliser pour l'encodage vidéo</td>
+         <td<'/user/local/ffmpeg/ffprobe'</td>
+     </tr><tr>
+         <td>ENCODE_VIDEO_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffprobe d'encodage des vidéos</td>
+         <td>Commenté</td>
+     </tr><tr>
+         <td>ADD_THUMBNAILS_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour la génération des vignettes des vidéos</td>
+         <td>Commande ffmpeg</td>
+     </tr><tr>
+         <td>ADD_OVERVIEW_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour la prévisualisation des vidéos</td>
+         <td>Commande ffmpeg</td>
+     </tr><tr>
+         <td>ENCODE_MP4_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour l'encodages vidéos en format mp4</td>
+         <td>Commenté</td>
+     </tr><tr>
+         <td>ENCODE_WEBM_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour l'encodage des vidéos en format webm</td>
+         <td>Commenté</td>
+     </tr><tr>
+         <td>ENCODE_MP3_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour l'encodage des audios en format mp3</td>
+         <td>Commenté</td>
+     </tr><tr>
+         <td>ENCODE_WAV_CMD</td>
+         <td>string</td>
+         <td>Surcharge de la commande ffmpeg pour l'encodage des audios en format wav</td>
+         <td>Commenté</td>
+     </tr>
+</table>
+
+#### Paramêtres pour le live et les enregistreurs
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>FMS_LIVE_URL</td>
+         <td>string</td>
+         <td>Adresse du flux RTMP à utiliser pour la diffusion live. Mettre la chaine de caractères à vide ('') pour désactiver la fonctionnalité</td>
+         <td>'rtmp://fms.univ.fr'</td>
+    </tr><tr>
+         <td>FMS_ROOT_URL</td>
+         <td>string</td>
+         <td>Adresse root du service utilisé pour la diffusion live. Mettre la chaine de caractères à vide ('') pour désactiver la fonctionnalité</td>
+         <td>'http://root.univ.fr'</td>
+    </tr><tr>
+         <td>SKIP_FIRST_IMAGE</td>
+         <td>boolean</td>
+         <td>Passe ou non la première image pour la captation vidéo type AudioVideoCast</td>
+         <td>True</td>
+    </tr><tr>
+         <td>RECORDER_SALT</td>
+         <td>string</td>
+         <td>Salt à utiliser pour le mot de passe des enregistreurs Multicam</td>
+         <td>'a.string.used.as.salt'</td>
+    </tr>
+</table>
+
+#### Paramêtres des flux RSS
+_L'activation de l'un des paramêtres permet de s'abonner à un flux RSS/ATOM pour les vidéos sur Pod par le biais d'un bouton sur la barre de tri vidéos._
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>RSS</td>
+         <td>boolean</td>
+         <td>Active ou non l'utilisation des flux RSS</td>
+         <td>False</td>
+     </tr><tr>
+         <td>ATOM_HD</td>
+         <td>boolean</td>
+         <td>Active ou non l'utilisation des flux Atom pour les vidéos haute définition</td>
+         <td>False</td>
+     </tr><tr>
+         <td>ATOM_SD</td>
+         <td>boolean</td>
+         <td>Active ou non l'utilisation des flux Atom pour les vidéos basse définition</td>
+         <td>False</td>
+     </tr>
+</table>
+
+#### Paramêtres pour Celery
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>ENCODE_VIDEO</td>
+         <td>function</td>
+         <td>Active ou non la surcharge de la fonction d'encodage, celle-ci peut donc être redirigé sur une tâche celery</td>
+         <td>Commenté</td>
+     </tr><tr>
+         <td>CELERY_NAME</td>
+         <td>string</td>
+         <td>Nom du projet Django où doit opérer Celery</td>
+         <td>"pod_project"</td>
+     </tr><tr>
+         <td>CELERY_BACKEND</td>
+         <td>string</td>
+         <td>Service à utiliser pour la répartition des tâches d'encodages. Par défaut RabbitMQ</td>
+         <td>"amqp"</td>
+     </tr><tr>
+         <td>CELERY_BROKER</td>
+         <td>string</td>
+         <td>Adresse du service utilisé pour la répartition des tâches d'encodages. Par défaut RabbitMQ</td>
+         <td>"amqp://guest@localhost//"</td>
+    </tr>
+</table>
+
+#### Paramêtres relatifs aux droits et à la sécurité
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>ALLOW_VISIBILITY_SETTING_TO_CHANNEL_OWNERS</td>
+         <td>int</td>
+         <td>Permet ou non aux propriétaires des chaines de définir la visibilité de leurs chaînes (0=False, 1=True)</td>
+         <td>1</td>
+     </tr><tr>
+         <td>SHOW_REPORT</td>
+         <td>boolean</td>
+         <td>Active ou non la possibilité de signaler une vidéo</td>
+         <td>True</td>
+     </tr><tr>
+         <td>MEDIA_GUARD</td>
+         <td>boolean</td>
+         <td>Active ou non la protection des médias</td>
