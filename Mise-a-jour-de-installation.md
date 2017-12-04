@@ -42,7 +42,7 @@ pod@podvm:~/django_projects/pod_next$ git pull origin master
 
 ### 3. Mise à jour des paquets et de la bdd
 
-#### Migration après la [1.5.1](https://github.com/EsupPortail/pod/releases/tag/1.5.1) :
+#### Migration depuis une version après la [1.5.1](https://github.com/EsupPortail/pod/releases/tag/1.5.1) :
 
 _La première commande permet de se placer dans l'environnement virtuel python. Ensuite, nous vérifions que nous avons bien tous les paquest nécessaire à jours._ 
 
@@ -52,7 +52,7 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next$ cd pod_projects/pod_project
 ```
 
--> Faire une sauvegarde des fichiers de configuration principaux : 
+1. Faire une sauvegarde des fichiers de configuration principaux : 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv settings.py settings.py.bak
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv settings_local.py settings_local.py.bak
@@ -60,7 +60,7 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv wsgi.py wsgi.py.bak
 ```
 
--> Copier les nouveaux fichiers de configuration : 
+2. Copier les nouveaux fichiers de configuration : 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cp settings-sample.py settings.py
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cp settings_local-sample.py settings_local.py
@@ -68,7 +68,7 @@ pod@podvm:~/django_projects/pod_next$ workon django_pod
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ cp wsgi-sample.py wsgi.py
 ```
 
--> Editer ces fichiers avec vos configurations : (vous utilisez l'editeur que vous voulez !)
+3. Editer ces fichiers avec vos configurations : (vous utilisez l'editeur que vous voulez !)
 
 Les commandes suivantes mettent à jour les fichiers de gestion des versions de la base de données et effectue la migration du schéma et des données de la base de données
 
@@ -78,26 +78,46 @@ Les commandes suivantes mettent à jour les fichiers de gestion des versions de 
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ python manage.py migrate
 ```
 
--> Le fichier de traduction est maintenu à jour à chaque releases. Mise à part si vous avez des traductions spécifiques à votre instance de pod il faut uniquement compiler le nouveau fichier de traduction : 
+4. Le fichier de traduction est maintenu à jour à chaque releases. Mise à part si vous avez des traductions spécifiques à votre instance de pod il faut uniquement compiler le nouveau fichier de traduction : 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod_next/pod_projects$ django-admin.py compilemessages
 ```
 
--> Il convient également de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
+5. Il convient également de faire de temps en temps la mise à jour des autres paquets (python mais pas que) présents sur le serveur voir même une mise à jour serveur (mais ca devient de l'administration système ;-) )
 par exemple pour pip : 
  ```sh
 pip install --upgrade pip
 ```
 
--> Pour mettre en place le template Pod dans elasticsearch, il faut utiliser cette commande: 
+6. Pour mettre en place le template Pod dans elasticsearch, il faut utiliser cette commande: 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py create_pod_index
 ```
 
--> Pour indexer toutes ses vidéos, il faut utiliser cette commande: 
+7. Pour indexer toutes ses vidéos, il faut utiliser cette commande: 
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_projects$ python manage.py index_videos __ALL__
 ```
+
+#### Migration depuis une version antérieure à [1.5.1](https://github.com/EsupPortail/pod/releases/tag/1.5.1) :
+_Vous pouvez vous basez sur les étapes de mise à jour plus avant dans la documentation en prenant en compte ces changements :_
+
+A l'étape 1 : Faire une sauvegarde des fichiers de configuration principaux,
+```sh
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv settings.py settings.py.bak
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv urls.py urls.py.bak
+(django_pod)pod@podvm:~/django_projects/pod_next/pod_projects/pod_project$ mv wsgi.py wsgi.py.bak
+```
+
+A l'étape 3 :  Editer ces fichiers avec vos configurations,
+
+Depuis la 1.5.1 le fichier settings.py a été séparé en deux fichiers : settings.py et settings_local.py. Toutes les variables susceptibles de varier d'une instance de Pod à l'autre ont étés déplacés dans le fichier settings_local.py. Il va donc être nécessaire de renseigner ces deux fichiers en vous basant sur votre settings.py.
+
+A l'étape 4 : Le fichier de traduction est maintenu à jour à chaque releases,
+
+Depuis la 1.6.0 le dossier _'traduction'_ n'existe plus. Il est désormais relocaliser à _pod_project/locale_ et se met à jour à chaques releases.
+
+Enfin depuis la 1.5.1 le theme par défaut 'LILLE1' a été renommé 'DEFAULT'.
 
 ### 4. Vérification du fonctionnement
 _Lancement du serveur de test sur la copie (ne pas oublier de mettre DEBUG=True dans le settings_local.py)_
