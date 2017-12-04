@@ -533,4 +533,76 @@ _L'activation de l'un des paramêtres permet de s'abonner à un flux RSS/ATOM po
      </tr><tr>
          <td>MEDIA_GUARD</td>
          <td>boolean</td>
-         <td>Active ou non la protection des médias</td>
+         <td>Active ou non la protection des médias avec un dossier intermédiaire (media/videos/<username>/<salt>/<video_id>) utilisant un salt</td>
+         <td>False</td>
+     </tr><tr>
+         <td>MEDIA_GUARD_SALT</td>
+         <td>string</td>
+         <td>Chaine de charactères à utiliser pour générer le salt</td>
+         <td>'a.string.used.as.salt'</td>
+     </tr><tr>
+         <td>USE_PRIVATE_VIDEO</td>
+         <td>boolean</td>
+         <td>Active ou non la fonctionnalité "vidéos privées" permettant le partage de vidéos en mode brouillon grâce à des liens hashés</td>
+         <td>False</td>
+     </tr>
+</table>
+
+#### Paramêtres des sessions et formulaires
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>SESSION_COOKIE_AGE</td>
+         <td>int</td>
+         <td>Temps de validité des cookies d'une session en secondes (4h par défaut)</td>
+         <td>14400</td>
+     </tr><tr>
+         <td>SESSION_EXPIRE_AT_BROWSER_CLOSE</td>
+         <td>boolean</td>
+         <td>Active ou non l'expiration de la session à la fermeture du navigateur</td>
+         <td>True</td>
+     </tr><tr>
+         <td>USE_XHR_FORM_UPLOAD</td>
+         <td>int</td>
+         <td>Active ou non pour le formulaire vidéo la mise en ligne asynchrone permettant une barre de progression de la mise en ligne (0 = False, 1 = True)</td>
+         <td>1</td>
+     </tr><tr>
+         <td>SHOW_IS_360_IN_FORM_UPLOAD</td>
+         <td>int</td>
+         <td>Active ou non pour le formulaire vidéo la mise en ligne de vidéo 360 (0 = False, 1 = True)</td>
+         <td>1</td>
+     </tr>
+</table>
+
+#### Paramêtres sur la gestion des fichiers
+<table>
+     <tr>
+         <th>Name</th>
+         <th>Value(s)</th>
+         <th>Description</th>
+         <th>Default</th>
+     </tr><tr>
+         <td>MAX_UPLOAD_FILE_SIZE</td>
+         <td>string</td>
+         <td>Taille maximale acceptée pour la mise en ligne des fichiers. Doit être égal ou inférieur à la taille définit dans Apache / Nginx. Le string contient la taille en entier et son unité séparé par un espace</td>
+         <td>"1 Go"</td>
+     </tr><tr>
+         <td>MAX_DAILY_USER_UPLOADS</td>
+         <td>int</td>
+         <td>Nombre maximal de fichiers pouvant être mis en ligne par jour par un utilisateur. 0 signifie un nombre illimité</td>
+         <td>0</td>
+     </tr><tr>
+         <td>REMOVE_VIDEO_FILE_SOURCE_ON_DELETE</td>
+         <td>boolean</td>
+         <td>Active ou non la suppression des fichiers sources d'une vidéo à sa suppression</td>
+         <td>True</td>
+     </tr>
+</table>
+
+#### Paramêtre des vidéos interactives
+_Se référer à la documentation officielle du plugin : [Database and variables H5PP](https://github.com/DrClockwork/H5PP/wiki/About_EN)_
+         
