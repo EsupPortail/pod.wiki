@@ -2,22 +2,25 @@
 * Système exploitation: Installation effectuée sur Debian 7.8 64bits - Fonctionne également sur debian jessie (v8)
 * Matériel:
 
-Lille1:
+**Lille1:**
  
-        - (Encodage) Serveur dédié 8coeurs / 4,5Go de ram / 150Go disque
+(Encodage) Serveur dédié 8coeurs / 4,5Go de ram / 150Go disque
 
-        - (Frontal) Machine virtuelle 2coeurs / 1Go de ram / 3,5To disque
+(Frontal) Machine virtuelle 2coeurs / 1Go de ram / 3,5To disque
 
-        - (Base de données) Machine virtuelle 1coeur / 1Go de ram / 35Go disque
-Valenciennes: 
+(Base de données) Machine virtuelle 1coeur / 1Go de ram / 35Go disque
+
+**Valenciennes:**
         
-        - (Complet) Machine virtuelle 4VCPU / 8Go de ram
-CNAM (Paris) :
- 
-        - (Complet) Machine virtuelle Debian(wheezy) 16Go de ram ajustable / CPU 2x2 coeurs ajustable
-Nice : 
+(Complet) Machine virtuelle 4VCPU / 8Go de ram
 
-        - Hébergement chez ovh
+**CNAM (Paris) :**
+ 
+(Complet) Machine virtuelle Debian(wheezy) 16Go de ram ajustable / CPU 2x2 coeurs ajustable
+
+**Nice :**
+
+Hébergement chez ovh
 
 ([Détail des installations](https://www.esup-portail.org/wiki/pages/viewpage.action?pageId=611713182))
 
