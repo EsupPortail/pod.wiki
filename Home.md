@@ -19,4 +19,4 @@
 > - [Lister des contenus depuis un site externe](https://github.com/EsupPortail/pod/wiki/Lister-des-contenus-depuis-un-site-externe)
 > - [Vidéo Interactive](https://github.com/EsupPortail/pod/wiki/Vid%C3%A9o-Interactive)
 > - [Celery et RabbitMQ (utilisation basique)](https://github.com/EsupPortail/pod/wiki/Celery-et-Rabbitmq)
-> - [Reprise de l'existant (CentOS 7)](https://github.com/EsupPortail/pod/wiki/Reprise-de-l'existant-(Wordpress-vers-Pod))
+> - [Reprise de l'existant (Wordpress)](https://github.com/EsupPortail/pod/wiki/Reprise-de-l'existant-(Wordpress-vers-Pod))
