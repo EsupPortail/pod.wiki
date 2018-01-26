@@ -1,38 +1,65 @@
+### Sommaire
+1. [Pré-requis](#pré-requis)
+2. [Bases et sources](#bases-et-sources)
+    1. Mise en place avant les sources
+    2. Récupération des sources
+3. [Paramétrage](#paramétrage)
+4. [Base de données](#base-de-données)
+5. [Installation tierce](#installation-tierce)
+    1. FFMPEG
+    2. Elasticsearch
+    3. Optionnel : Memcached
+    4. Optionnel : Serveur FTP
+    5. Optionnel : CAS et LDAP
+6. [Traduction](#traduction)
+7. [Thème](#thème)
+8. [Tests](#tests)
+9. [Serveur de développement](#serveur-de-développement)
+
 ### Pré-requis:
-* Système exploitation: Installation effectuée sur Debian 7.8 64bits - Fonctionne également sur debian jessie (v8)
-* Matériel:
+Système d'exploitation : Installation effectuée sur Debian 7.8 64bits - Fonctionne également sur Debian Jessie (v8)
 
-**Lille1:**
- 
-(Encodage) Serveur dédié 8coeurs / 4,5Go de ram / 150Go disque
+_Voici quelques petits exemples d'architectures utilisés par des universités utilisant Pod :_
+<details>
+<summary>Exemples de matériels</summary>
 
-(Frontal) Machine virtuelle 2coeurs / 1Go de ram / 3,5To disque
+* **Lille** :
 
-(Base de données) Machine virtuelle 1coeur / 1Go de ram / 35Go disque
+    * (Encodage) Serveur dédié 8coeurs / 4,5Go de ram / 150Go disque
+    * (Frontal) Machine virtuelle 2coeurs / 1Go de ram / 3,5To disque
+    * (BDD) Machine virtuelle 1coeur / 1Go de ram / 35Go disque
+* **Valenciennes** :  
+    
+    * (Complet) Machine virtuelle 4VCPU / 8Go de ram
+* **CNAM (Paris)** : 
 
-**Valenciennes:**
-        
-(Complet) Machine virtuelle 4VCPU / 8Go de ram
+    * (Complet) Machine virtuelle Debian(wheezy) 16Go de ram ajustable / CPU 2x2 coeurs ajustable
+* **Nice** :
 
-**CNAM (Paris) :**
- 
-(Complet) Machine virtuelle Debian(wheezy) 16Go de ram ajustable / CPU 2x2 coeurs ajustable
+    * Hébergement chez ovh
 
-**Nice :**
+_Si besoin voici une liste complète des architectures des universités utilisant Pod :_
+[Détail des installations](https://www.esup-portail.org/wiki/pages/viewpage.action?pageId=611713182)
+</details>
 
-Hébergement chez ovh
+### Bases et sources
+_Les démarches pour installer l'environnement de travail pour Pod_
 
-([Détail des installations](https://www.esup-portail.org/wiki/pages/viewpage.action?pageId=611713182))
+<details>
+<summary>Mise en place avant les sources</summary>
 
-### Création d'un nouvel utilisateur
+#### Création d'un nouvel utilisateur
+_Dans un terminal avec l'utilisateur root ou un utilisateur appartenant au groupe sudo :_
 ```sh
 $ adduser pod
-$ apt-get install sudo
 $ adduser pod sudo
 ```
+_Si par défaut vous n'avez pas de sudo installé vous pouvez faire cette commande en root:_
+```sh
+$ apt-get install sudo
+```
 
-### Mise en place de l'environnement système
-_En tant que root_
+#### Mise en place de l'environnement système
 ```sh
 root@podvm:$ su
 root@podvm:$ aptitude update
@@ -51,21 +78,18 @@ Installation complémentaire pour python :
 root@podvm:$ aptitude install python-chardet python-fpconst python-apt python-debian python-debianbts python-reportbug python-reportbug python-soappy
 ```
 
-### Mise en place de l'environnement virtuel
+#### Mise en place de l'environnement virtuel
 _En tant qu'utilisateur pod_
 ```sh
 pod@podvm:$ sudo pip install virtualenvwrapper
 pod@podvm:$ vim .bashrc
 ```
 _Ajouter ces deux lignes à la fin :_
-    
-    <file .bashrc>
-    ...
-    export WORKON_HOME=$HOME/.virtualenvs
-    source /usr/local/bin/virtualenvwrapper.sh
-    </file>
-    
-
+```
+...
+export WORKON_HOME=$HOME/.virtualenvs
+source /usr/local/bin/virtualenvwrapper.sh
+```
 _Prendre en compte les modifications :_
 ```sh
 pod@podvm:$ source .bashrc
@@ -84,8 +108,12 @@ Vérification de la présence du répertoire .virtualenvs
   drwxr-xr-x 3 pod pod 4096 mai   19 14:54 .virtualenvs
 ...
 ```
+</details>
 
-### Récupération des sources
+<details>
+<summary>Récupération des sources</summary>
+
+#### Récupération des sources
 
 _Concernant l'emplacement du projet, je conseille de le mettre dans **/usr/local/django_projects**_
 ```sh
@@ -121,7 +149,7 @@ Receiving objects: 100% (350/350), 2.07 MiB | 972 KiB/s, done.
 Resolving deltas: 100% (66/66), done.
 ```
 
-### Installation de toutes les librairies python :
+#### Installation de toutes les librairies python :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod$ pip install -r requirements.txt
 ```
@@ -129,9 +157,16 @@ De même, si vous devez utiliser un proxy :
 ```sh
 $> pip install --proxy="PROXY:PORT" -r requirements.txt
 ```
+</details>
+
 
 ### Paramétrage
-_il faut faire une copie des fichiers de configuration._
+_Les démarches concernant les fichiers de configuration de Pod_
+
+<details>
+<summary>Paramètrage</summary>
+
+_Il faut faire une copie des fichiers de configuration._
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod$ cd pod_project/pod_project/
 (django_pod)pod@podvm:~/django_projects/pod/pod_project/pod_project$ ls -l
@@ -190,8 +225,12 @@ _Il reste ensuite le fichier **urls-sample.py**_
 _Enfin il est nécessaire de créer un dossier "media" à la racine du projet dans pod_project._
 
 _C'est terminé pour les paramètrages._
+</details>
 
 ### Base de données
+_Mise en place de la base de données de Pod_
+<details>
+<summary>Migrations et données</summary>
 
 En développement, la base de données est en sqlite, elle va nous permettre de tester le fonctionnement de la plateforme avant sa mise en production
 
@@ -254,11 +293,15 @@ Et on créé le superutilisateur :
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py createsuperuser --username root
 ```
+</details>
 
+### Installation tierce
+_Les différentes installations à coté de Pod. Nécessaire pour l'encodage et le moteur de recherche. Contient aussi des instructions pour l'installation d'utilitaires optionnels._
 
-## Installation tierce
+<details>
+<summary>Mise en place de l'utilitaire d'encodage</summary>
 
-### FFMPEG
+#### FFMPEG
 
 _Utilisé pour l'encodage des vidéos._
 
@@ -287,6 +330,10 @@ Depuis la version 1.6.0 la génération de la prévisualisation (overview) utili
 ```sh
 (django_pod)pod@podvm:~$ sudo apt-get install imagemagick
 ```
+</details>
+
+<details>
+<summary>Mise en place du moteur de recherche</summary>
 
 ### Elasticsearch
 
@@ -333,6 +380,10 @@ Une commande est fournie dans le cadre où l'on souhaiterais indexer ou réindex
 ```sh
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py index_videos < __ALL__ || pod_id, pod_id...>
 ```
+</details>
+
+<details>
+<summary>Installations optionnels</summary>
 
 ### Optionnel : Memcached
 ```sh
@@ -410,8 +461,13 @@ Pour le moment le site Pod récupère quatres informations du LDAP pour complete
 - Le nom de famille
 - L'adresse mail
 - L'affiliation
+</details>
 
 ### Traduction
+_Démarches à suivre si vous désirez apporter vos propres traductions à votre instance de Pod._
+
+<details>
+<summary>Utilitaire de traduction et fichiers de langues</summary>
 
 _La plateforme est par défaut seulement en anglais et en français mais il est possible d'apporter vos propres traductions_
 En root
@@ -462,15 +518,16 @@ Une fois le fichier renseigné avec les traductions, il faut le compiler.
   processing file django.po in /home/pod/django_projects/pod/pod_project/locale/fr/LC_MESSAGES
 ```
 Cela génère un fichier django.mo (votre .po compilé).
+</details>
 
-## Thème
+
+### Thème
+_Mise en place d'un thème personnalisé_
+
+<details>
+<summary>Ajouter un nouveau thème</summary>
 
 ### Ajouter un nouveau thème
-
-**Attention la gestion du thème a changé en V1.2**
-
-
-**V1.2**
 
 1°) Dupliquer le dossier « core/theme/LILLE1 » et son contenu vers un dossier « core/theme/nom_du_theme ».
 
@@ -508,7 +565,6 @@ Cela génère un fichier django.mo (votre .po compilé).
 
 9°) Une fois le theme finalisé, lancez la collecte des fichiers statiques depuis l’environnement virtuel.
 
-
 Correspondance des images (dans « pod_project/settings.py ») :
 
 - LOGO_SITE : situé à gauche, au dessus du menu, en face de la sélection des langues et du bouton de connexion ;
@@ -517,56 +573,19 @@ Correspondance des images (dans « pod_project/settings.py ») :
 - LOGO_PLAYER : utilisé dans la barre de commandes du lecteur vidéo ;
 - SERV_LOGO : utilisé dans la partie gauche du pied de page « templates/footer.html » du thème.
 
-
-**V1.1 and older**
-
-La plateforme est fournie avec un thème par défaut nommé « LILLE1 », si vous souhaitez le personnaliser, il faut le copier ce thème et renseigner le nom du thème dans le settings.py
-
-```sh
-pod@podvm:~/django_projects/pod/pod_project$ cd core/static/
-pod@podvm:~/django_projects/pod/pod_project/core/static$ ll
-total 20
-drwxr-sr-x 2 pod pod 4096 mars  11 17:05 images
-drwxr-sr-x 4 pod pod 4096 mars  16 15:47 JS
-drwxr-sr-x 7 pod pod 4096 mars  11 17:14 LILLE1
-drwxr-sr-x 5 pod pod 4096 mars  11 17:14 rangeslider-videojs
-drwxr-sr-x 4 pod pod 4096 mars  11 17:14 video-js
-pod@podvm:~/django_projects/pod/pod_project/core/static$ cp -r LILLE1 NEW_THEME
-pod@podvm:~/django_projects/pod/pod_project/core/static$ ll
-total 24
-drwxr-sr-x 2 pod pod 4096 mars  11 17:05 images
-drwxr-sr-x 4 pod pod 4096 mars  16 15:47 JS
-drwxr-sr-x 7 pod pod 4096 mars  11 17:14 LILLE1
-drwxr-sr-x 7 pod pod 4096 mars  21 15:44 NEW_THEME
-drwxr-sr-x 5 pod pod 4096 mars  11 17:14 rangeslider-videojs
-drwxr-sr-x 4 pod pod 4096 mars  11 17:14 video-js
-```
-Vous pouvez ensuite le modifier, remplacer les images par défaut et renseigner au fur et à mesure le settings.py. 
-_La plupart des modifications seront à faire dans le répertoire theme._
-```sh
-pod@podvm:~/django_projects/pod/pod_project/core/static$ ll NEW_THEME/theme/
-total 108
--rw-r--r-- 1 pod pod  1527 mars  21 15:44 admin.css
--rwxr-xr-x 1 pod pod 19846 mars  21 15:44 binding_dark.png
--rw-r--r-- 1 pod pod  1809 mars  21 15:44 lille1_top-01.png
--rwxr-xr-x 1 pod pod  2415 mars  21 15:44 logo_black_compact.png
--rwxr-xr-x 1 pod pod  4197 mars  21 15:44 logo_black.png
--rwxr-xr-x 1 pod pod  3075 mars  21 15:44 logo_compact2.png
--rwxr-xr-x 1 pod pod  2476 mars  21 15:44 logo_compact.png
--rwxr-xr-x 1 pod pod  4007 mars  21 15:44 logo.png
--rw-r--r-- 1 pod pod  2462 mars  21 15:44 logo_white_compact.png
--rwxr-xr-x 1 pod pod 10969 mars  21 15:44 pod.css
--rw-r--r-- 1 pod pod 14725 mars  21 15:44 semm.png
--rwxr-xr-x 1 pod pod 23637 mars  21 15:44 social-buttons.css
-```
 Le thème lille1 est basé sur bootstrap v3, vous pouvez le télécharger et le personnaliser à ces adresses : http://getbootstrap.com/ et http://getbootstrap.com/customize/
 
 ### Header et footer
 
 D'autre part, il vous est possible de créer un header et un footer personnalisés. Pour se faire, il vous faut copier le dossier custom situé dans le dossier templates et modifier les fichier header et footer s'y trouvant.
 Une fois fait il ne reste plus qu'à indiquer dans votre settings.py où se trouvent vos templates personnalisés en mettant à jour la constante “TEMPLATE_CUSTOM” (seul le nom du dossier qui se trouve dans “templates” est nécessaire, pas besoin du chemin complet).
+</details>
 
-## lancement des tests
+### Tests
+_Comment lancer les tests sur Pod. Il est important de procéder à des tests avant chaque déploiements et/ou après des modifications du code source pour s'assurer de la bonne intégrité du programme._
+
+<details>
+<summary>Lancement des tests</summary>
 
 Tout un ensemble de tests dit unitaires ont été ajoutés depuis la version 1.1. Ils permettent de vérifier la création, la lecture, la mise à jour et la suppression d'éléments sur la plateforme.
 De plus, selon la configuration, ils vérifient également la connexion Elasticsearch, CAS, LDAP et testent un encodage.
@@ -575,9 +594,13 @@ De plus, selon la configuration, ils vérifient également la connexion Elastics
 (django_pod)pod@podvm:~/django_projects/pod/pod_project$ python manage.py test core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
 ```
 > Après chaque lancement de tests unitaires il sera nécessaire de réindexer elasticsearch (_voir le chapitre sur Elasticsearch_).
+</details>
 
+### Serveur de développement
+_Le serveur de développement permet de tester vos futurs modifications facilement._
 
-## Serveur de développement
+<details>
+<summary>Lancement du serveur</summary>
 
 N'hésitez pas à lancer le serveur de développement pour vérifier vos modifications au fur et à mesure.
 
@@ -588,6 +611,7 @@ N'hésitez pas à lancer le serveur de développement pour vérifier vos modific
 ```
 
 Vérifier l'accès à la plateforme en saisissant les paramètres fournis http://ADRESSE_IP:8080 ou http://NOM_DNS:8080
+</details>
 
 --------------------
 
