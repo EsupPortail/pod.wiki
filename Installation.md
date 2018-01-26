@@ -337,15 +337,21 @@ Depuis la version 1.6.0 la génération de la prévisualisation (overview) utili
 
 ### Elasticsearch
 
-_Moteur de recherche_
-
-Nécessite java pour etre lancé. Si votre machine n'a pas de version 7 ou supérieur, vous pouvez l'installer.
+Nécessite java pour etre lancé. Si votre machine n'a pas de version 8 ou supérieur, vous pouvez l'installer.
 ```sh
 root:~# aptitude install oracle-java8-installer
 ```
-Aujourd'hui Elasticsearch en est à sa version 5, cependant Pod utilise la version 2.4.x. Pour installer cette version il faut se rendre sur cette page et suivre les instructions :
-[Elasticsearch setup guide](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/_installation.html)
-Il est susceptible d'avoir des problèmes de compatibilité si vous utilisez une autre version du moteur.
+> Il est peut-être nécessaire d'utiliser un dépot supplémentaire pour récupérer Java8 sous Linux : [Java8 sous Linux](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-get-on-debian-8)
+
+Pod utilise Elasticsearch comme moteur de recherche.
+
+Si vous utilisez un Pod avec une version 1.8 ou supérieure : 
+* [Elasticsearch setup guide 6.x.x](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html)
+
+Si vous utilisez un Pod avec une version antérieure à 1.8 :
+* [Elasticsearch setup guide 2.4.x](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/_installation.html)
+
+> Il est nécessaire de respecter la version majeur de votre Elasticsearch. Pour un Pod 1.8 toutes les versions d'Elasticsearch 6.x.x sont compatibles. Pour un Pod avant la 1.8 toutes les versions d'Elasticsearch 2.4.x sont compatibles. Une mauvaise version peut empêcher le fonctionnement du moteur de recherche de Pod.
 
 Il faut ensuite modifier le fichier de configuration d'elasticsearch pour le paramétrer.
 Exemple de paramètres :
@@ -359,7 +365,7 @@ node.name: "Pod1"
 network.host: 127.0.0.1
 
 # Unicast Discovery (disable multicast)
-discovery.zen.ping.multicast.enabled: false
+discovery.zen.ping.multicast.enabled: false        //Ne pas ajouter cette ligne si vous utilisez ES6
 discovery.zen.ping.unicast.hosts: ["127.0.0.1"]
 
 Vous pouvez également changer les paths :
@@ -367,6 +373,10 @@ Vous pouvez également changer les paths :
   logs: /usr/local/var/log
   data: /usr/local/var/data
 ```
+
+Si vous utilisez Elasticsearch version 6.x.x il est nécessaire d'installer un composant supplémentaire pour le moteur de recherche :
+
+--> [Procédures](https://www.elastic.co/guide/en/elasticsearch/plugins/current/analysis-icu.html)
 
 #### Elasticsearch : Ajout du template Pod
 Pour optimiser la recherche, il faut créer l'index Pod dans elasticsearch et pousser le template fourni : 
