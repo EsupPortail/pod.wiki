@@ -411,11 +411,13 @@ _Comment lancer les tests sur Pod. Il est important de procéder à des tests av
 <details>
 <summary>Lancement des tests</summary>
 
-_Tout un ensemble de tests dit unitaires ont été ajoutés depuis la version 1.1. Ils permettent de vérifier la création, la lecture, la mise à jour et la suppression d'éléments sur la plateforme. De plus, selon la configuration, ils vérifient également la connexion Elasticsearch, CAS, LDAP et testent un encodage._
+_En tant que Pod_
 ```
-[pod@tspod /opt/django_projects/pod/pod_project]$ python manage.py test
-core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
+[pod@tspod /data/www/podprep/django_projects/pod/pod_project]$ python manage.py test core pods.tests.tests_models pods.tests.tests_views pods.tests.tests_delete_video
 ```
+
+> Sur un environnement utilisant une base MariaDB, les tests ci-dessus plantent dès le départ (_Impossible de créer la base de donnée suite à un problème de droits_). En effet, pour les tests, une base SQLite est créée - spécialement - puis supprimée.
+> Pour le bon déroulement des tests, il est nécessaire de modifier la configuration de la base de données dans le fichier _settings_local.py_ pour utiliser une base SQLite, le temps des tests; une fois les tests passés, bien penser à remettre le bon paramétrage MariaDB.
 </details>
 
 ### Serveur de développement
@@ -426,11 +428,11 @@ _Le serveur de développement permet de tester vos futurs modifications facileme
 _Il est possible de lancer le serveur Web de développement via les commandes suivantes :_
 * Soit en tant qu'utilisateur **pod**, sur le port **8080**
 ```
-[pod@tspod /opt/django_projects/pod/pod_project]$ python manage.py runserver 162.38.XX.XX:8080 &
+[pod@tspod /data/www/podprep/django_projects/pod/pod_project]$ python manage.py runserver 162.38.XX.XX:8080 &
 ```
 * Soit en tant qu'utilisateur **root**, sur le port **80**
 ```
-[root@tspod /opt/django_projects/pod/pod_project]$ python manage.py runserver 162.38.XX.XX:80 &
+[root@tspod /data/www/podprep/django_projects/pod/pod_project]$ python manage.py runserver 162.38.XX.XX:80 &
 ```
 > **Attention**: L'utilisation de ce serveur Web de développement n'est fait que pour le "développement" et les tests. Il n'est nullement optimisé ni fait pour la production.
 >
