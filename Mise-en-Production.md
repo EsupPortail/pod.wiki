@@ -3,7 +3,6 @@
 2. [Serveur web en frontal](#serveur-web-en-frontal)
     1. Apache
     2. NGINX
-    3. WSGI et uWSGI
 3. [Fichiers static](#fichiers-static)
 4. [Lancement](#lancement)
 
