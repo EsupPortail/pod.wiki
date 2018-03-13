@@ -117,9 +117,6 @@ Dans ce cas il faudra lui déclarer spécifiquement une hauteur, qui sera fixe (
 
 >**Note :** cette hauteur devra être exprimée en pixels si vos pages déclarent utiliser HTML5, les valeurs de hauteur d'`<iframe>` en pourcentage n'étant prises en compte qu'en HTML4.
 
-## Source
-Vous pouvez télécharger [une archive zip contenant un fichier HTML](http://unspod.unice.fr/doc/iframed_lists_samples/iframed_list-sample.html.zip) ayant servi de point de départ aux exemples ci-dessus.
-
 ## OEMBED (prochainement)
 Pod permet de servir du contenu compatible Oembed.
 
@@ -131,4 +128,4 @@ URL scheme: http://<NOM_DE_DOMAINE_POD>/video_priv/*
 URL scheme: https://<NOM_DE_DOMAINE_POD>/video_priv/*
 API endpoint: https://<NOM_DE_DOMAINE_POD>/oembed/
 ```
-Les vidéos en accès normale ou en accès privées sont désservies par Pod.
+Les vidéos en accès normal**e** ou en accès privé**es** sont d**é**sservies par Pod.
