@@ -6,13 +6,6 @@ Il est possible d'afficher une liste de contenus publiés sur une instance de Po
 
 L'utilisation de JavaScript n'est pas obligatoire (voir [dernier paragraphe](#versionBasique)).
 
-## Exemples
-Voici quelques exemples de mise en œuvre, d'après les contenus d'UNS.Pod, listant des contenus correspondant à :
-
-* [une chaîne](http://unspod.unice.fr/doc/iframed_lists_samples/channel.html),
-* [une discipline](http://unspod.unice.fr/doc/iframed_lists_samples/discipline.html),
-* [un type](http://unspod.unice.fr/doc/iframed_lists_samples/type.html).
-
 ## Marquage type
 Ci-après un exemple de marquage listant les contenus de l'utilisateur « username » depuis l'instance de Pod « pod.univ.fr » :
 
