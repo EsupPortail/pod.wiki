@@ -17,7 +17,7 @@
 
 ---------------------------------
 ### Divers
-> - [Lister des contenus depuis un site externe](https://github.com/EsupPortail/pod/wiki/Lister-des-contenus-depuis-un-site-externe)
+> - [OEMBED](https://github.com/EsupPortail/pod/wiki/OEMBED)
 > - [Vidéo Interactive](https://github.com/EsupPortail/pod/wiki/Vid%C3%A9o-Interactive)
 > - [Celery et RabbitMQ (utilisation basique)](https://github.com/EsupPortail/pod/wiki/Celery-et-Rabbitmq)
 > - [Reprise de l'existant (Wordpress)](https://github.com/EsupPortail/pod/wiki/Reprise-de-l'existant-(Wordpress-vers-Pod))
